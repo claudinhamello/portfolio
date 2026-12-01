@@ -38,7 +38,7 @@ const secoesRodape = [
 
 const idsObservados = ['problema', 'pesquisa', 'produto', 'iteracoes', 'design-system', 'proximos-passos', 'equipe', 'contato'];
 
-// Destaques do BeReady (roxo e azul-petróleo do app), em "R G B". O resto segue o portfólio.
+// Destaques do app de mochilas (roxo e azul-petróleo do app), em "R G B". O resto segue o portfólio.
 const coresDoProjeto = { '--acento': '103 78 170', '--acento-2': '14 89 100' } as CSSProperties;
 
 export function BeReady() {
@@ -46,7 +46,7 @@ export function BeReady() {
 
   useEffect(() => {
     const anterior = document.title;
-    document.title = 'BeReady — estudo de caso · Claudia Mello';
+    document.title = 'App de mochilas — estudo de caso · Claudia Mello';
     return () => {
       document.title = anterior;
     };

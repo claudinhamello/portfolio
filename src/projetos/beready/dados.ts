@@ -1,4 +1,4 @@
-// Conteúdo da página do BeReady. Textos vindos da versão do Wix (prints em Documentos/Claudia/prints).
+// Conteúdo da página do app de mochilas. Textos vindos da versão do Wix (prints em Documentos/Claudia/prints).
 
 const pasta = '/projetos/beready';
 // Telas do app: 360 px de largura no Figma; `altura` é a altura da tela exportada.
@@ -9,22 +9,22 @@ export const links = {
 };
 
 export const hero = {
-  rotulo: 'Estudo de caso · App Android · BeReady',
+  rotulo: 'Estudo de caso · App Android de mochilas',
   titulo: 'Sua família,',
   tituloDestaque: 'sempre preparada.',
   texto:
-    'O BeReady ajuda famílias a montar, organizar e manter mochilas de emergência: o que falta, o que vence e quando agir, sem complicação e sem desperdício.',
+    'O app de mochilas ajuda famílias a montar, organizar e manter mochilas de emergência: o que falta, o que vence e quando agir, sem complicação e sem desperdício.',
   // Dois celulares inclinados: o de trás (início) e o da frente (notificações)
   telas: [
     {
       imagem: `${pasta}/hero-inicio.webp`,
       altura: 852,
-      alt: 'Tela inicial do BeReady: mochila em ordem, próxima revisão sugerida e dica do dia',
+      alt: 'Tela inicial do app de mochilas: mochila em ordem, próxima revisão sugerida e dica do dia',
     },
     {
       imagem: `${pasta}/hero-notificacoes.webp`,
       altura: 800,
-      alt: 'Tela de configurações do BeReady: notificações ativadas com aviso 30 dias antes do vencimento e dia de compras',
+      alt: 'Tela de configurações do app de mochilas: notificações ativadas com aviso 30 dias antes do vencimento e dia de compras',
     },
   ],
 };
@@ -209,19 +209,19 @@ export const designSystem = {
     texto:
       'Quatro papéis: Kanit para destaques, Plus Jakarta Sans para títulos, Roboto para o corpo e Roboto Condensed para etiquetas. Pedi uma direção de tipografia pensada para o produto e, depois de assistir a vídeos de designers mais experientes sobre o tema, escolhi entre as opções as que mais gostamos visualmente.',
     imagem: `${pasta}/ds-tipografia.webp`,
-    alt: 'Card de tipografia do BeReady: Kanit (display), Plus Jakarta Sans (títulos), Roboto (corpo) e Roboto Condensed (etiquetas), com pesos e tamanhos.',
+    alt: 'Card de tipografia do app de mochilas: Kanit (display), Plus Jakarta Sans (títulos), Roboto (corpo) e Roboto Condensed (etiquetas), com pesos e tamanhos.',
   },
   cores: {
     titulo: 'Cores, no claro e no escuro',
     texto:
-      'Primária, secundária e terciária mudam com o tema. Já as cores de status dos itens (âmbar para vencendo, vermelho para vencidos, laranja para faltando) são fixas: o significado não muda com o tema. Item vencido também nunca usa a cor de erro do sistema, para não misturar uma falha de validação com o estado de um item.',
+      'Primária, secundária e terciária mudam com o tema. Já as cores de status dos itens (âmbar para vencendo, vermelho para vencidos, laranja para faltando) mantêm o mesmo significado nos dois temas. No claro, vencendo e faltando usam tons mais escuros, para garantir a leitura. Item vencido também nunca usa a cor de erro do sistema, para não misturar uma falha de validação com o estado de um item.',
     claro: {
       imagem: `${pasta}/ds-cores-claro.webp`,
-      alt: 'Color System do BeReady no modo claro: primária #65558F, secundária #006876, terciária #006973, camadas de superfície e cores de status dos itens.',
+      alt: 'Color System do app de mochilas no modo claro: primária #6750A4, secundária #0E5964, terciária #27C7D9, camadas de superfície e cores de status dos itens.',
     },
     escuro: {
       imagem: `${pasta}/ds-cores-escuro.webp`,
-      alt: 'Color System do BeReady no modo escuro: primária #CFBDFE, secundária #82D3E2, terciária #81D3DF, camadas de superfície e cores de status dos itens.',
+      alt: 'Color System do app de mochilas no modo escuro: primária #D0BCFF, secundária #84D2DF, terciária #5DDCEC, camadas de superfície e cores de status dos itens.',
     },
   },
 };

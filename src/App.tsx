@@ -16,6 +16,8 @@ export default function App() {
       <Routes>
         <Route path={rotas.home} element={<Home />} />
         <Route path={rotas.beready} element={<BeReady />} />
+        {/* Endereço antigo do app de mochilas */}
+        <Route path="/beready-app" element={<Navigate to={rotas.beready} replace />} />
         <Route path={rotas.focusClinica} element={<FocusClinica />} />
         <Route path={rotas.fastMoney} element={<FastMoney />} />
         <Route path={rotas.placas} element={<Placas />} />

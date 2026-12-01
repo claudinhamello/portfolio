@@ -241,6 +241,223 @@
   animation: aparecer 0.4s ease-out both;
 }
 
+/* ---------- Faixa de projeto com cortes (FaixaCorte) ---------- */
+/* Mesma claridade e mesma saturação em todas (OKLCH): só o matiz muda, e a cor forte fica dentro das telas */
+.corte--mochila { --tom-0: #e9f5f7; --tom-1: #d7eaee; --tom-2: #c1dee2; --linha-a: #b7d6db; --linha-b: #a1c5cb; --forma: #b4d7dc; }
+.corte--focus { --tom-0: #ebf5f0; --tom-1: #daebe3; --tom-2: #c6ded2; --linha-a: #bcd7ca; --linha-b: #a7c6b7; --forma: #bad8c9; }
+.corte--fast { --tom-0: #edf3fb; --tom-1: #dee7f5; --tom-2: #cbd9ec; --linha-a: #c2d1e6; --linha-b: #aebfd8; --forma: #c1d1e8; }
+.corte--placas { --tom-0: #f1f3f5; --tom-1: #e3e6ea; --tom-2: #d3d8de; --linha-a: #cbd0d6; --linha-b: #b9bec6; --forma: #cbd0d7; }
+
+.corte-projeto {
+  container-type: inline-size;
+}
+/* --L: altura da peça mais alta. --k: quanto a lateral das peças anda para o lado, por unidade de altura (tan do ângulo).
+   --n0..2: a largura que cada fatia precisa para a sua peça caber inteira, com folga. --sobra: o que resta da faixa.
+   --a e --b são onde os cortes cruzam o meio da faixa, e --d é metade da inclinação do corte.
+   Entre as fatias há só uma linha fina (.corte-linha). */
+.corte {
+  --s: 1;
+  --k: 0.16;
+  --lean: 0.163;
+  --eixo: 0.98;
+  --h: 66cqw;
+  --cabe: 88;
+  --max: 350px;
+  --folga: 0.07;
+  --soma: calc(var(--w0) + var(--w1) + var(--w2) + (var(--e0) + var(--e2)) * var(--k) / 2 + 3 * var(--folga));
+  --L: min(var(--max), var(--h) * 0.74, var(--cabe) * 1cqw / var(--soma));
+  --n0: calc(var(--L) * (var(--w0) + var(--e0) * var(--k) / 2 + var(--folga)));
+  --n1: calc(var(--L) * (var(--w1) + var(--folga)));
+  --n2: calc(var(--L) * (var(--w2) + var(--e2) * var(--k) / 2 + var(--folga)));
+  --sobra: calc(100cqw - var(--n0) - var(--n1) - var(--n2));
+  --d: calc(var(--s) * var(--h) * var(--lean) / 2);
+  --u: calc(var(--L) / 500);
+  --a: calc(var(--n0) + var(--sobra) / 3);
+  --b: calc(var(--n0) + var(--n1) + var(--sobra) * 2 / 3);
+  height: var(--h);
+}
+.corte--invertida { --s: -1; }
+@media (min-width: 640px) {
+  .corte.corte--placas { --cabe: 72; }
+}
+.corte[data-estado='fechada'] { --a: 4%; --b: 16%; }
+/* No celular a geometria não muda: a etapa escolhida fica acesa e as outras se apagam */
+@media (max-width: 639px) {
+  .corte[data-estado='0'] .corte-fatia:not(.corte-fatia--0) .corte-arte,
+  .corte[data-estado='1'] .corte-fatia:not(.corte-fatia--1) .corte-arte,
+  .corte[data-estado='2'] .corte-fatia:not(.corte-fatia--2) .corte-arte { opacity: 0.45; }
+}
+@media (min-width: 640px) {
+  .corte { --k: 0.4115; --lean: 0.452; --eixo: 0.911; --h: 47cqw; --cabe: 84; }
+  .corte[data-estado='0'] { --a: calc(var(--n0) + var(--sobra) * 0.7); --b: calc(var(--n0) + var(--n1) + var(--sobra) * 0.85); }
+  .corte[data-estado='1'] { --a: calc(var(--n0) + var(--sobra) * 0.15); --b: calc(var(--n0) + var(--n1) + var(--sobra) * 0.85); }
+  .corte[data-estado='2'] { --a: calc(var(--n0) + var(--sobra) * 0.15); --b: calc(var(--n0) + var(--n1) + var(--sobra) * 0.3); }
+}
+/* O palco mostra o mockup inteiro: quadro mais alto em todas as larguras */
+.corte:has(> .palco) { --h: 64cqw; }
+@media (min-width: 1024px) {
+  .corte { --h: 37cqw; }
+  .corte--meia { --h: 64cqw; --cabe: 90; }
+}
+.corte-fatia {
+  position: absolute;
+  inset: 0;
+  transition: clip-path 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+/* Cada fatia fica por cima da seguinte: não há vão entre elas */
+.corte-fatia--0 {
+  z-index: 2;
+  background: var(--tom-0);
+  clip-path: polygon(-100% 0, calc(var(--a) + var(--d)) 0, calc(var(--a) - var(--d)) 100%, -100% 100%);
+}
+.corte-fatia--1 {
+  z-index: 1;
+  background: var(--tom-1);
+  clip-path: polygon(-100% 0, calc(var(--b) + var(--d)) 0, calc(var(--b) - var(--d)) 100%, -100% 100%);
+}
+.corte-fatia--2 {
+  background: var(--tom-2);
+}
+.corte-linha {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transition: clip-path 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.corte-linha--a {
+  z-index: 3;
+  background: var(--linha-a);
+  clip-path: polygon(calc(var(--a) + var(--d) - 0.75px) 0, calc(var(--a) + var(--d) + 0.75px) 0, calc(var(--a) - var(--d) + 0.75px) 100%, calc(var(--a) - var(--d) - 0.75px) 100%);
+}
+.corte-linha--b {
+  z-index: 1;
+  background: var(--linha-b);
+  clip-path: polygon(calc(var(--b) + var(--d) - 0.75px) 0, calc(var(--b) + var(--d) + 0.75px) 0, calc(var(--b) - var(--d) + 0.75px) 100%, calc(var(--b) - var(--d) - 0.75px) 100%);
+}
+/* O trilho tem a largura da faixa e leva a arte para o meio da sua fatia */
+.corte-trilho {
+  position: absolute;
+  inset: 0;
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.corte-fatia--0 .corte-trilho { transform: translateX(calc(var(--a) / 2 - 50% + var(--L) * var(--e0) * var(--k) / 4)); }
+.corte-fatia--1 .corte-trilho { transform: translateX(calc((var(--a) + var(--b)) / 2 - 50%)); }
+.corte-fatia--2 .corte-trilho { transform: translateX(calc((var(--b) + 100%) / 2 - 50% - var(--L) * var(--e2) * var(--k) / 4)); }
+.corte-arte {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  height: calc(var(--L) * var(--escala));
+  aspect-ratio: var(--prop);
+  user-select: none;
+  transition: opacity 0.4s ease;
+  /* Inclinação da referência de mockup: as laterais da tela seguem a diagonal do corte e o topo desce para a direita.
+     É uma projeção plana (matrix 2D), igual em todos os navegadores. Todas alinhadas pelo centro da faixa. */
+  transform: translate(-50%, -50%) matrix(0.985, calc(0.105 * var(--s)), calc(var(--k) * var(--s) * -1), var(--eixo), 0, 0);
+}
+.corte-arte--celular { --raio: calc(var(--L) * 0.055); }
+.corte-arte--janela { --raio: calc(var(--L) * 0.035); }
+.corte-arte--foto { --raio: calc(var(--L) * 0.025); }
+/* O conjunto celular + detalhe é que fica centralizado */
+.corte-arte:has(.corte-detalhe) { margin-left: calc(var(--L) * var(--w0) * -0.249); }
+.corte-tela {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  border-radius: var(--raio);
+}
+/* Luz da esquerda: espessura à mostra na direita e na base, sombra caindo para a direita */
+.corte-placa {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--raio);
+  background: #fff;
+  box-shadow:
+    calc(1 * var(--u)) calc(1 * var(--u)) 0 #c2d0d4,
+    calc(2 * var(--u)) calc(2 * var(--u)) 0 #bac9ce,
+    calc(3 * var(--u)) calc(3 * var(--u)) 0 #b3c3c8,
+    calc(4 * var(--u)) calc(4 * var(--u)) 0 #abbcc2,
+    calc(5 * var(--u)) calc(5 * var(--u)) 0 #a4b6bb,
+    calc(6 * var(--u)) calc(6 * var(--u)) 0 #9cafb5,
+    calc(7 * var(--u)) calc(7 * var(--u)) 0 #95a9af,
+    calc(8 * var(--u)) calc(8 * var(--u)) 0 #8da2a9,
+    calc(9 * var(--u)) calc(9 * var(--u)) 0 #869ca3,
+    calc(20 * var(--u)) calc(18 * var(--u)) calc(18 * var(--u)) 0 rgba(18, 48, 77, 0.18),
+    calc(52 * var(--u)) calc(38 * var(--u)) calc(42 * var(--u)) calc(-4 * var(--u)) rgba(18, 48, 77, 0.3);
+}
+/* A forma do projeto, tom sobre tom, atrás do resultado */
+.corte-forma {
+  position: absolute;
+  right: -3%;
+  top: 50%;
+  height: 112%;
+  transform: translateY(-50%);
+  fill: none;
+  stroke: var(--forma);
+  stroke-width: 26;
+  stroke-linejoin: round;
+}
+/* Seta e caixa do rascunho, em % do celular (posições do arquivo original) */
+.corte-detalhe {
+  position: absolute;
+  left: 17.1%;
+  top: 59.5%;
+  width: 181%;
+  aspect-ratio: 1254 / 499;
+}
+.corte-detalhe img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+}
+.corte-placa--detalhe {
+  inset: 2.2% 0.7% 2.2% 55.4%;
+  border: 1px solid #5d6468;
+  border-radius: calc(var(--L) * 0.04);
+}
+
+/* ---------- Quadro do projeto (Palco) ---------- */
+.palco {
+  overflow: hidden;
+  background: linear-gradient(180deg, var(--tom-2) 0%, var(--tom-1) 48%, var(--tom-0) 100%);
+}
+.palco-palavra {
+  position: absolute;
+  left: 50%;
+  top: 0.06em;
+  transform: translateX(-50%);
+  font-size: calc(var(--fs) * 1cqw);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  color: #fff;
+  opacity: 0.3;
+  pointer-events: none;
+  user-select: none;
+}
+/* Um mockup por vez, inteiro e no mesmo lugar; os outros encolhem para o lado de onde vêm (só transform e opacity) */
+.palco-peca {
+  position: absolute;
+  left: 50%;
+  bottom: -0.6cqw;
+  width: 73cqw;
+  transform-origin: 50% 100%;
+  transform: translateX(calc(-50% + var(--x, 0cqw))) translateY(var(--y, 0cqw)) scale(var(--z, 1));
+  transition:
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.45s ease;
+  user-select: none;
+  z-index: 1;
+}
+.palco-peca[data-lado='cena'] { z-index: 2; }
+.palco-peca[data-lado='antes'] { --x: -36cqw; --z: 0.4; opacity: 0; }
+.palco-peca[data-lado='depois'] { --x: 36cqw; --z: 0.4; opacity: 0; }
+.palco-peca[data-lado='fora'] { --y: 12cqw; opacity: 0; }
+
 /* ---------- Vapor (Wok Saudável) ---------- */
 @keyframes vapor {
   0% { opacity: 0; transform: translateY(8px); }

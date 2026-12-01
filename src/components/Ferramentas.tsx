@@ -44,33 +44,33 @@ const competencias: Competencia[] = [
   {
     titulo: 'Pesquisa com usuários',
     ferramentas: ['googleForms', 'notion', 'trello', 'googleKeep', 'miro'],
-    usadoEm: ['BeReady', 'Fast Money', 'Wok Saudável'],
+    usadoEm: ['App de mochilas', 'Fast Money', 'Wok Saudável'],
   },
   {
     titulo: 'Arquitetura da informação',
     ferramentas: ['figjam', 'miro'],
-    usadoEm: ['BeReady', 'Fast Money', 'Wok Saudável'],
+    usadoEm: ['App de mochilas', 'Fast Money', 'Wok Saudável'],
   },
   {
     titulo: 'IA aplicada à análise e síntese de insights',
     ferramentas: ['chatgpt', 'gemini', 'claude'],
     nota: 'Apoio à organização, interpretação e síntese de dados de pesquisa reais — nunca à geração de respostas de usuários.',
-    usadoEm: ['BeReady', 'Fast Money', 'Wok Saudável', 'Focus Clínica', 'SouJunior', 'Prothera', 'Passos de Luz'],
+    usadoEm: ['App de mochilas', 'Fast Money', 'Wok Saudável', 'Focus Clínica', 'SouJunior', 'Prothera', 'Passos de Luz'],
   },
   {
     titulo: 'Wireframes e prototipação',
     ferramentas: ['figma'],
-    usadoEm: ['BeReady', 'Fast Money', 'Wok Saudável', 'Focus Clínica', 'SouJunior', 'Passos de Luz'],
+    usadoEm: ['App de mochilas', 'Fast Money', 'Wok Saudável', 'Focus Clínica', 'SouJunior', 'Passos de Luz'],
   },
   {
     titulo: 'Design systems',
     ferramentas: ['material3', 'figma'],
-    usadoEm: ['BeReady', 'Fast Money', 'Wok Saudável', 'Focus Clínica', 'SouJunior'],
+    usadoEm: ['App de mochilas', 'Fast Money', 'Wok Saudável', 'Focus Clínica', 'SouJunior'],
   },
   {
     titulo: 'Testes de usabilidade',
     ferramentas: ['figma', 'googleForms'],
-    usadoEm: ['BeReady', 'Fast Money', 'Wok Saudável'],
+    usadoEm: ['App de mochilas', 'Fast Money', 'Wok Saudável'],
   },
 ];
 
