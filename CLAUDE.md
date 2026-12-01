@@ -71,8 +71,10 @@ Vamos conversar → Rodapé. Os textos de cada seção estão nos componentes em
 - **Projetos:** BeReady (nome provisório, vai mudar), Focus Clínica, Fast Money e Redesign de placas de ruas. Passos de Luz não entra na Home.
 - **Como trabalho:** fundo escuro, autoplay contínuo. O contorno do card ativo usa a mesma cor do número ativo. Pausa com hover
   (só mouse), foco por teclado ou toque. Sem botão de pausa (decisão dela). Não avança sozinho com movimento reduzido.
-- **Ferramentas:** 7 competências, todos os cards do mesmo tamanho (sem esticar card para fechar a última fileira),
-  com logos (`public/*_logo.svg`) e rodapé "Usado em". Hover/foco/toque numa ferramenta acende os cards que a usam.
+- **Ferramentas:** 7 competências numa roda 3D (`useRoda`, 28° entre cards), todos os cards da mesma altura, sem borda
+  roxa; o da frente usa o gradiente do hero (`.card-frente`). As pílulas com logos (`public/comum/logos/`) ficam numa faixa
+  abaixo, com as ferramentas do card da frente (e a frase de apoio do card 04). Arrasto, setas, teclado e toque no card lateral; nunca gira sozinha.
+  Hover/foco/toque numa ferramenta destaca a borda dos cards laterais que a usam.
   Projetos fora da Home (Wok Saudável, Prothera, Passos de Luz) terão página em "Ver todos os projetos".
 - **Contato:** LinkedIn e e-mail como botões outlined iguais, sem "Fale comigo". Dados em `src/conteudo.ts`.
 - Imagens em `public/` (WebP): capas 16:9, `sobre-mim-claudia-3x2`, `faixa-urubici-3x1`, `claudia-hero`.

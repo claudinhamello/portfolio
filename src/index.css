@@ -122,32 +122,17 @@
   }
 }
 
-/* ---------- Borda dos cards de competência ---------- */
-/* As duas camadas têm a mesma geometria (contorno de 3px recortado pelo card), então a espessura é idêntica. */
-.borda-base,
-.borda-revelada {
-  position: absolute;
-  inset: -1px;
-  border-radius: inherit;
-  padding: 3px;
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
-  pointer-events: none;
-}
-/* Repouso: lateral esquerda sólida que percorre metade da curva dos cantos e some */
-.borda-base {
-  background: linear-gradient(90deg, #6c4fd8 0, #6c4fd8 8px, transparent 18px);
-}
-/* Hover: contorno em gradiente que se desenha da esquerda para a direita pelas 4 bordas */
-.borda-revelada {
-  background: linear-gradient(90deg, #6c4fd8 0%, #4e83d8 50%, #22b5b5 100%);
-  clip-path: inset(0 100% 0 0);
-  transition: clip-path 0.6s cubic-bezier(0.65, 0, 0.35, 1);
-}
-.group:hover > .borda-revelada,
-.borda-revelada--ativa {
-  clip-path: inset(0 0 0 0);
+/* ---------- Card da frente da roda de competências ---------- */
+/* As cores do hero (azul-petróleo → roxo → ciano) em 135°. As paradas são uma curva contínua entre elas (calculada em
+   OKLab), para não marcar faixa no centro nem no canto. O ciano é profundo para os textos pequenos passarem no AA */
+.card-frente {
+  background: linear-gradient(
+    135deg,
+    #14395f 0%, #1d3b6c 6.25%, #263d78 12.5%, #303e85 18.75%, #3a3f92 25%,
+    #43409d 31.25%, #4941a5 37.5%, #4b44a8 43.75%, #4848a6 50%, #414da0 56.25%,
+    #395298 62.5%, #315791 68.75%, #285c8b 75%, #206186 81.25%, #1a6783 87.5%,
+    #156e82 93.75%, #127482 100%
+  );
 }
 
 /* ---------- Logo animado ---------- */
@@ -246,6 +231,16 @@
   }
 }
 
+/* ---------- Faixa de ferramentas da roda ---------- */
+/* As pílulas somem durante o giro e entram uma a uma (atraso no componente) quando o card chega à frente */
+.pilula--espera {
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+.pilula--entra {
+  animation: aparecer 0.4s ease-out both;
+}
+
 /* ---------- Vapor (Wok Saudável) ---------- */
 @keyframes vapor {
   0% { opacity: 0; transform: translateY(8px); }
@@ -288,6 +283,12 @@
   .vapor-fio {
     animation: none;
     opacity: 0.7;
+  }
+  .pilula--espera {
+    opacity: 1;
+  }
+  .pilula--entra {
+    animation: none;
   }
   *,
   *::before,
