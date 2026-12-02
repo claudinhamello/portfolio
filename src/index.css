@@ -122,32 +122,17 @@
   }
 }
 
-/* ---------- Borda dos cards de competência ---------- */
-/* As duas camadas têm a mesma geometria (contorno de 3px recortado pelo card), então a espessura é idêntica. */
-.borda-base,
-.borda-revelada {
-  position: absolute;
-  inset: -1px;
-  border-radius: inherit;
-  padding: 3px;
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
-  pointer-events: none;
-}
-/* Repouso: lateral esquerda sólida que percorre metade da curva dos cantos e some */
-.borda-base {
-  background: linear-gradient(90deg, #6c4fd8 0, #6c4fd8 8px, transparent 18px);
-}
-/* Hover: contorno em gradiente que se desenha da esquerda para a direita pelas 4 bordas */
-.borda-revelada {
-  background: linear-gradient(90deg, #6c4fd8 0%, #4e83d8 50%, #22b5b5 100%);
-  clip-path: inset(0 100% 0 0);
-  transition: clip-path 0.6s cubic-bezier(0.65, 0, 0.35, 1);
-}
-.group:hover > .borda-revelada,
-.borda-revelada--ativa {
-  clip-path: inset(0 0 0 0);
+/* ---------- Card da frente da roda de competências ---------- */
+/* As cores do hero (azul-petróleo → roxo → ciano) em 135°. As paradas são uma curva contínua entre elas (calculada em
+   OKLab), para não marcar faixa no centro nem no canto. O ciano é profundo para os textos pequenos passarem no AA */
+.card-frente {
+  background: linear-gradient(
+    135deg,
+    #14395f 0%, #1d3b6c 6.25%, #263d78 12.5%, #303e85 18.75%, #3a3f92 25%,
+    #43409d 31.25%, #4941a5 37.5%, #4b44a8 43.75%, #4848a6 50%, #414da0 56.25%,
+    #395298 62.5%, #315791 68.75%, #285c8b 75%, #206186 81.25%, #1a6783 87.5%,
+    #156e82 93.75%, #127482 100%
+  );
 }
 
 /* ---------- Logo animado ---------- */
@@ -246,6 +231,109 @@
   }
 }
 
+/* ---------- Faixa de ferramentas da roda ---------- */
+/* As pílulas somem durante o giro e entram uma a uma (atraso no componente) quando o card chega à frente */
+.pilula--espera {
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+.pilula--entra {
+  animation: aparecer 0.4s ease-out both;
+}
+
+/* ---------- Quadro do projeto (CardProjeto e Palco) ---------- */
+/* Mesma claridade e mesma saturação em todos (OKLCH): só o matiz muda, e a cor forte fica dentro das telas */
+.quadro--mochila { --tom-0: #e9f5f7; --tom-1: #d7eaee; --tom-2: #c1dee2; }
+.quadro--focus { --tom-0: #ebf5f0; --tom-1: #daebe3; --tom-2: #c6ded2; }
+.quadro--fast { --tom-0: #edf3fb; --tom-1: #dee7f5; --tom-2: #cbd9ec; }
+.quadro--placas { --tom-0: #f1f3f5; --tom-1: #e3e6ea; --tom-2: #d3d8de; }
+.cartao-projeto {
+  container-type: inline-size;
+}
+.quadro {
+  --topo: 4.3;
+  height: 64cqw;
+}
+@media (min-width: 1024px) {
+  .quadro:not(.quadro--meio) { --topo: 2.1; height: 38cqw; }
+}
+.palco {
+  cursor: pointer;
+  overflow: hidden;
+  background: linear-gradient(180deg, var(--tom-2) 0%, var(--tom-1) 48%, var(--tom-0) 100%);
+}
+.palco-palavra {
+  position: absolute;
+  left: 50%;
+  /* O topo das maiúsculas fica à mesma distância da borda em todos os quadros */
+  top: calc(var(--topo) * 1cqw - 0.1em);
+  transform: translateX(-50%) scaleX(var(--aperto));
+  font-size: calc(var(--fs) * 1cqw);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  color: #fff;
+  opacity: 0.3;
+  pointer-events: none;
+  user-select: none;
+}
+/* Um mockup por vez, inteiro e no mesmo lugar; os outros encolhem para o lado de onde vêm (só transform e opacity) */
+.palco-peca {
+  position: absolute;
+  left: 50%;
+  transform-origin: 50% 100%;
+  transform: translateX(calc(-50% + var(--x, 0cqw))) translateY(var(--y, 0cqw)) scale(var(--z, 1));
+  transition:
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.45s ease;
+  user-select: none;
+  z-index: 1;
+}
+.palco-peca[data-lado='cena'] { z-index: 2; }
+.palco-peca[data-lado='antes'] { --x: -36cqw; --z: 0.4; opacity: 0; }
+.palco-peca[data-lado='depois'] { --x: 36cqw; --z: 0.4; opacity: 0; }
+/* App de mochilas: foto do tecido da mochila no fundo; a palavra fica atrás do celular, bem leve */
+.palco-fundo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 55%;
+  pointer-events: none;
+  user-select: none;
+}
+.quadro--mochila .palco-palavra { opacity: 0.08; }
+.quadro--mochila .palco-peca { left: 55%; }
+.palco-etiqueta {
+  position: absolute;
+  left: 2.4cqw;
+  top: 2.4cqw;
+  z-index: 3;
+  width: max-content;
+  max-width: 46%;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.55);
+  cursor: default;
+}
+@media (max-width: 639px) {
+  .palco-etiqueta { display: none; }
+}
+/* Placas: a palavra fica à direita do poste, inteira */
+.quadro--placas .palco-palavra { left: 62%; }
+/* Foto real, inteira */
+.palco-peca--foto img {
+  border-radius: 1.4cqw;
+  box-shadow: 0 2.4cqw 4cqw -1.6cqw rgba(18, 48, 77, 0.45);
+}
+/* Mesma cena nas três etapas: a nova aparece por cima e só depois a anterior some */
+.palco--funde .palco-peca:not([data-lado='fora']) { --x: 0cqw; --z: 1; }
+.palco--funde .palco-peca[data-lado='antes'],
+.palco--funde .palco-peca[data-lado='depois'] { transition-delay: 0s, 0.35s; }
+.palco-peca[data-lado='fora'] { --y: 12cqw; opacity: 0; }
+
 /* ---------- Vapor (Wok Saudável) ---------- */
 @keyframes vapor {
   0% { opacity: 0; transform: translateY(8px); }
@@ -288,6 +376,12 @@
   .vapor-fio {
     animation: none;
     opacity: 0.7;
+  }
+  .pilula--espera {
+    opacity: 1;
+  }
+  .pilula--entra {
+    animation: none;
   }
   *,
   *::before,

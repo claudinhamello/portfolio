@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ChevronLeft, ChevronRight, Monitor, Smartphone } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Layers, Monitor, Smartphone } from 'lucide-react';
 import { ImagemComReserva } from '../../components/ImagemComReserva';
 import { Navegador } from '../Navegador';
 import { Celular } from '../Celular';
@@ -8,9 +8,11 @@ import { solucao, type TelaFluxo } from './dados';
 const versoes = [
   { id: 'desktop', rotulo: 'Desktop', Icone: Monitor, telas: solucao.desktop as TelaFluxo[] },
   { id: 'mobile', rotulo: 'Mobile', Icone: Smartphone, telas: solucao.mobile as TelaFluxo[] },
+  // Pix em lote: só existe no desktop
+  { id: 'lote', rotulo: 'Pix em lote', Icone: Layers, telas: solucao.lote as TelaFluxo[] },
 ] as const;
 
-/** Percorre o fluxo do Pix etapa por etapa, no desktop ou no celular. */
+/** Percorre o fluxo do Pix etapa por etapa: desktop, celular ou Pix em lote (só desktop). */
 export function Fluxo() {
   const [versao, setVersao] = useState(0);
   const [etapa, setEtapa] = useState(0);
@@ -25,7 +27,7 @@ export function Fluxo() {
 
   return (
     <div>
-      <div role="tablist" aria-label="Versão do site" className="flex w-fit gap-1 rounded-full bg-white/10 p-1">
+      <div role="tablist" aria-label="Versão do site" className="flex w-fit max-w-full flex-wrap gap-1 rounded-full bg-white/10 p-1">
         {versoes.map((v, i) => (
           <button
             key={v.id}
@@ -73,7 +75,7 @@ export function Fluxo() {
 
         <div>
           <div className="flex min-h-[320px] items-start justify-center">
-            {id === 'desktop' ? (
+            {id !== 'mobile' ? (
               <Navegador url="fastmoney.com.br/pix" className="w-full">
                 <ImagemComReserva
                   key={tela.imagem}

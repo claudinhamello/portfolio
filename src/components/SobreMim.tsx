@@ -27,7 +27,7 @@ export function SobreMim() {
 
           <img
             src="/home/sobre-mim-claudia-3x2.webp"
-            alt="Wireframes à mão e cards de pesquisa do BeReady."
+            alt="Wireframes à mão e cards de pesquisa do app de mochilas."
             loading="lazy"
             width={1551}
             height={1034}

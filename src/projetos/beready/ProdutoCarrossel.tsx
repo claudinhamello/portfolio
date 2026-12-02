@@ -60,13 +60,13 @@ export function ProdutoCarrossel() {
       <div
         role="group"
         aria-roledescription="carrossel"
-        aria-label="Telas do BeReady"
+        aria-label="Telas do app de mochilas"
         tabIndex={0}
         onKeyDown={aoTeclar}
         onPointerDown={(e) => (inicioToque.current = e.clientX)}
         onPointerUp={aoSoltar}
         onPointerCancel={() => (inicioToque.current = null)}
-        className="relative mx-auto mt-10 h-[calc(var(--largura)*2.5+16px)] max-w-pagina touch-pan-y select-none outline-none [--largura:clamp(150px,min(52vw,calc((100svh-340px)/2.5)),250px)] focus-visible:ring-2 focus-visible:ring-[#CFBDFE]"
+        className="relative mx-auto mt-10 h-[calc(var(--largura)*2.5+16px)] max-w-pagina touch-pan-y select-none outline-none [--largura:clamp(150px,min(52vw,calc((100svh-340px)/2.5)),250px)] focus-visible:ring-2 focus-visible:ring-[#D0BCFF]"
       >
         {/* Brilho atrás da tela central */}
         <div
@@ -118,7 +118,7 @@ export function ProdutoCarrossel() {
               type="button"
               onClick={() => ir(passo)}
               aria-label={rotulo}
-              className={`inline-flex h-12 w-12 items-center justify-center rounded-full border border-white/30 bg-white/[0.08] transition hover:border-[#CFBDFE] hover:bg-white/15 hover:text-[#CFBDFE] ${
+              className={`inline-flex h-12 w-12 items-center justify-center rounded-full border border-white/30 bg-white/[0.08] transition hover:border-[#D0BCFF] hover:bg-white/15 hover:text-[#D0BCFF] ${
                 k === 1 ? 'order-3' : ''
               }`}
             >

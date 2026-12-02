@@ -7,7 +7,7 @@ export const contato = {
 
 export const rotas = {
   home: '/',
-  beready: '/beready-app',
+  beready: '/app-de-mochilas',
   focusClinica: '/focus-clinica',
   fastMoney: '/fast-money',
   placas: '/redesign-placas-de-ruas',
@@ -24,7 +24,7 @@ export interface ItemMenu {
 
 // Submenu "Projetos" do header. Projetos sem página ainda levam à seção de projetos da Home.
 export const projetosMenu = [
-  { rotulo: 'BeReady', href: rotas.beready },
+  { rotulo: 'App de mochilas', href: rotas.beready },
   { rotulo: 'Focus Clínica', href: rotas.focusClinica },
   { rotulo: 'Fast Money', href: rotas.fastMoney },
   { rotulo: 'Redesign de placas de ruas', href: rotas.placas },

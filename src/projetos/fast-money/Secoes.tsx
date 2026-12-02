@@ -2,12 +2,12 @@ import type { ReactNode } from 'react';
 import { ArrowUpRight, Check, Frown, Monitor, Smartphone, Smile, Sparkles, X } from 'lucide-react';
 import { CabecalhoCase } from '../CabecalhoCase';
 import { Celular } from '../Celular';
-import { Notebook } from '../Notebook';
 import { ImagemComReserva } from '../../components/ImagemComReserva';
 import { Ancora } from '../../components/Ancora';
 import { Comparador } from './Comparador';
 import { Fluxo } from './Fluxo';
-import { aprender, capitulos, contexto, entender, ficha, hero, iniciar, links, refinar, solucao } from './dados';
+import { Navegador } from '../Navegador';
+import { aprender, capitulos, contexto, entender, ficha, hero, iniciar, links, refinar, revisitar, solucao } from './dados';
 
 const container = 'mx-auto max-w-pagina px-5 sm:px-8';
 const card = 'rounded-3xl border border-nevoa bg-white';
@@ -58,19 +58,17 @@ export function HeroFastMoney() {
           <p className="mt-6 text-[14px] text-white/60">{hero.aviso}</p>
         </div>
 
-        {/* Notebook e celular em aço escovado, mostrando a tela de confirmação nas duas versões */}
-        <div className="relative pb-10 pr-6 sm:pr-14">
-          <Notebook>
-            <img
-              src={hero.imagemDesktop}
-              alt={hero.altDesktop}
-              width={1440}
-              height={1024}
-              {...{ fetchpriority: 'high' }}
-              className="block h-auto w-full"
-            />
-          </Notebook>
-          <div className="absolute -bottom-1 right-0 w-[27%] min-w-[100px] max-w-[180px]">
+        {/* Monitor (o mesmo render 3D da Home) e celular, os dois com a tela de revisão de 2026 */}
+        <div className="relative pb-6 pr-6 sm:pr-14">
+          <img
+            src={hero.imagemMonitor}
+            alt={hero.altDesktop}
+            width={1800}
+            height={1440}
+            {...{ fetchpriority: 'high' }}
+            className="block h-auto w-full"
+          />
+          <div className="absolute bottom-[8%] right-0 w-[24%] min-w-[96px] max-w-[170px]">
             <Celular src={hero.imagemMobile} alt={hero.altMobile} altura={hero.alturaMobile} prioridade />
           </div>
         </div>
@@ -122,15 +120,15 @@ export function Contexto() {
   );
 }
 
-/** Linha do tempo com os quatro capítulos; o capítulo em leitura fica aceso. */
+/** Linha do tempo com os cinco capítulos; o capítulo em leitura fica aceso. */
 export function LinhaDoTempo({ secaoAtiva }: { secaoAtiva: string | null }) {
-  // A solução fica entre "Refinar" e "Aprender"; no contato, a história já terminou
-  const extras: Record<string, number> = { solucao: 2, contato: 3 };
+  // A solução fica entre "Revisitar em 2026" e "Aprender"; no contato, a história já terminou
+  const extras: Record<string, number> = { solucao: 3, contato: 4 };
   const ativo = secaoAtiva ? (extras[secaoAtiva] ?? capitulos.findIndex((c) => c.id === secaoAtiva)) : -1;
   return (
     <nav aria-label="Capítulos do estudo de caso" className="bg-claro pb-20 sm:pb-28">
       <div className={container}>
-        <ol className="relative grid gap-6 sm:grid-cols-2 lg:grid-cols-4 lg:gap-0">
+        <ol className="relative grid gap-6 sm:grid-cols-2 lg:grid-cols-5 lg:gap-0">
           {/* Trilho e progresso (só no desktop, onde os capítulos ficam em linha) */}
           <span aria-hidden="true" className="absolute left-0 right-0 top-[22px] hidden h-[2px] bg-nevoa lg:block" />
           <span
@@ -249,17 +247,7 @@ export function Entender() {
           <Subtitulo>{pesquisa.titulo}</Subtitulo>
           <p className="mt-5 max-w-2xl text-[17px] leading-relaxed text-secundario">{pesquisa.texto}</p>
         </div>
-        <dl className="grid grid-cols-2 gap-4 self-start">
-          {pesquisa.numeros.map((n) => (
-            <div key={n.rotulo} className="rounded-3xl bg-acento p-6 text-white">
-              <dt className="sr-only">{n.rotulo}</dt>
-              <dd>
-                <span className="block font-serif text-[64px] leading-none">{n.valor}</span>
-                <span className="mt-2 block text-[15px] text-white/80">{n.rotulo}</span>
-              </dd>
-            </div>
-          ))}
-        </dl>
+        <Numeros itens={pesquisa.numeros} />
       </div>
 
       <ul className="mt-12 grid gap-5 md:grid-cols-3">
@@ -412,6 +400,112 @@ export function Refinar() {
   );
 }
 
+/** Números em destaque (mesmo bloco das entrevistas) */
+function Numeros({ itens, colunas = 'grid-cols-2' }: { itens: { valor: string; rotulo: string }[]; colunas?: string }) {
+  return (
+    <dl className={`grid ${colunas} gap-4 self-start`}>
+      {itens.map((n) => (
+        <div key={n.rotulo} className="rounded-3xl bg-acento p-6 text-white">
+          <dt className="sr-only">{n.rotulo}</dt>
+          <dd>
+            <span className="block font-serif text-[64px] leading-none">{n.valor}</span>
+            <span className="mt-2 block text-[15px] text-white/80">{n.rotulo}</span>
+          </dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
+export function Revisitar() {
+  const { mudancas, respostas, saldo, comparadorConfirmacao: comp, lote, sistema } = revisitar;
+  return (
+    <Capitulo indice={3} fundo="bg-claro">
+      {/* O que mudou desde 2023 */}
+      <div className="mt-14 max-w-3xl">
+        <Subtitulo>{mudancas.titulo}</Subtitulo>
+        <p className="mt-5 text-[17px] leading-relaxed text-secundario">{mudancas.texto}</p>
+      </div>
+      <ul className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+        {mudancas.bancos.map((b) => (
+          <li key={b.titulo} className={`${card} p-7`}>
+            <h4 className="text-[26px] leading-tight text-processo">{b.titulo}</h4>
+            <p className="mt-2 text-[16px] leading-relaxed text-secundario">{b.texto}</p>
+          </li>
+        ))}
+      </ul>
+      <p className="mt-8 max-w-3xl text-[17px] leading-relaxed text-processo">{mudancas.nota}</p>
+
+      {/* Das dores às funcionalidades */}
+      <div className="mt-20 max-w-3xl">
+        <Subtitulo>{respostas.titulo}</Subtitulo>
+        <p className="mt-5 text-[17px] leading-relaxed text-secundario">{respostas.texto}</p>
+      </div>
+      <ul className="mt-10 grid gap-5 md:grid-cols-3">
+        {respostas.itens.map((d, i) => (
+          <li key={d.titulo} className={`${card} p-7`}>
+            <span className="font-serif text-[20px] text-acento-2">{String(i + 1).padStart(2, '0')}</span>
+            <h4 className="mt-3 text-[26px] leading-tight text-processo">{d.titulo}</h4>
+            <p className="mt-2 text-[16px] leading-relaxed text-secundario">{d.texto}</p>
+          </li>
+        ))}
+      </ul>
+
+      {/* Saldo insuficiente */}
+      <div className="mt-20 grid items-center gap-10 lg:grid-cols-[1.4fr_1fr] lg:gap-16">
+        <div>
+          <p className="text-[13px] font-semibold uppercase tracking-[0.16em] text-acento-2">{saldo.rotulo}</p>
+          <div className="mt-3">
+            <Subtitulo>{saldo.titulo}</Subtitulo>
+          </div>
+          <p className="mt-5 text-[17px] leading-relaxed text-secundario">{saldo.texto}</p>
+        </div>
+        <div className="mx-auto w-[min(300px,78vw)]">
+          <Celular src={saldo.imagem} alt={saldo.alt} altura={saldo.altura} />
+        </div>
+      </div>
+
+      {/* A confirmação, de 2023 para 2026 */}
+      <div className="mt-20 grid gap-10 lg:grid-cols-[1fr_1.6fr] lg:gap-16">
+        <div className="self-center">
+          <Subtitulo>{comp.titulo}</Subtitulo>
+          <p className="mt-5 text-[17px] leading-relaxed text-secundario">{comp.texto}</p>
+          <p className="mt-6 text-[15px] text-secundario">Arraste a divisória para comparar.</p>
+        </div>
+        <Comparador antes={comp.antes} depois={comp.depois} nome={comp.titulo} />
+      </div>
+
+      {/* Pix em lote */}
+      <div className="mt-20 grid gap-10 lg:grid-cols-[1fr_1.6fr] lg:gap-16">
+        <div className="self-center">
+          <Subtitulo>{lote.titulo}</Subtitulo>
+          <p className="mt-5 text-[17px] leading-relaxed text-secundario">{lote.texto}</p>
+        </div>
+        <Navegador url="fastmoney.com.br/pix" className="w-full">
+          <ImagemComReserva
+            src={lote.imagem}
+            alt={lote.alt}
+            width={1440}
+            height={1024}
+            loading="lazy"
+            className="block aspect-[1440/1024] w-full object-cover object-top"
+            classeReserva="aspect-[1440/1024] w-full"
+          />
+        </Navegador>
+      </div>
+
+      {/* Design system */}
+      <div className="mt-20 grid gap-10">
+        <div className="max-w-3xl">
+          <Subtitulo>{sistema.titulo}</Subtitulo>
+          <p className="mt-5 text-[17px] leading-relaxed text-secundario">{sistema.texto}</p>
+        </div>
+        <Numeros itens={sistema.numeros} colunas="grid-cols-1 sm:grid-cols-3" />
+      </div>
+    </Capitulo>
+  );
+}
+
 export function Solucao() {
   return (
     <section id="solucao" aria-labelledby="titulo-solucao" className="relative isolate overflow-hidden bg-tinta py-20 text-white sm:py-28">
@@ -440,10 +534,10 @@ export function Solucao() {
 export function Aprender() {
   const { acessibilidade, impacto, aprendizado, proximosPassos, ia } = aprender;
   return (
-    <Capitulo indice={3} fundo="bg-claro">
+    <Capitulo indice={4} fundo="bg-claro">
       <div className="mt-14">
         <Subtitulo>{acessibilidade.titulo}</Subtitulo>
-        <ul className="mt-8 grid gap-5 md:grid-cols-3">
+        <ul className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
           {acessibilidade.itens.map((a) => (
             <li key={a.titulo} className={`${card} p-7`}>
               <h4 className="text-[26px] leading-tight text-processo">{a.titulo}</h4>
@@ -457,6 +551,7 @@ export function Aprender() {
         <article className={`${card} p-8 sm:p-10`}>
           <h3 className="font-sans text-[13px] font-semibold uppercase tracking-[0.16em] text-acento-2">{impacto.titulo}</h3>
           <p className="mt-4 font-serif text-[28px] leading-snug text-processo sm:text-[32px]">{impacto.texto}</p>
+          <p className="mt-4 text-[14px] leading-relaxed text-secundario">{impacto.nota}</p>
         </article>
         <article className="rounded-3xl bg-acento p-8 text-white sm:p-10">
           <h3 className="font-sans text-[13px] font-semibold uppercase tracking-[0.16em] text-gelo">{aprendizado.titulo}</h3>
