@@ -21,7 +21,7 @@ Objetivo: um portfólio "fora da caixa", que mostre processo e maturidade sem pa
 - Imagens: `public/home/`, `public/comum/` (compartilhadas, logos), `public/projetos/<projeto>/`. Telas de app: 360×852,
   na moldura `src/projetos/Celular.tsx`. Imagem que ainda não existe mostra um espaço reservado (`ImagemComReserva`).
 - Cases: app de mochilas (`/app-de-mochilas`, celulares 3D e coverflow), Focus Clínica (`/focus-clinica`, janela de navegador
-  e vitrine desktop/tablet/mobile), Fast Money (`/fast-money`, capítulos, comparador antes/depois e notebook de aço)
+  e vitrine desktop/tablet/mobile), Fast Money (`/fast-money`, capítulos 2023 + "Revisitar em 2026", comparadores antes/depois e o monitor 3D da Home no hero)
   e Placas de ruas (`/redesign-placas-de-ruas`, ensaio fotográfico, pictogramas da pesquisa e placa com pontos
   clicáveis) e Wok Saudável (`/wok-saudavel`, linguagem de receita: ficha, modo de preparo, seção de
   componentes recriados em código) e Hackathon SouJunior (`/hackathon-soujunior`, squad como grupo de RPG, explorador
@@ -68,15 +68,20 @@ Vamos conversar → Rodapé. Os textos de cada seção estão nos componentes em
 - **Header:** cápsula de vidro levemente jateado, cor sólida (sem gradiente nem brilhos), alinhada ao conteúdo, com "Claudia / Mello" ao lado do C. Menu: Início (nunca "Home"),
   Projetos (submenu), Sobre mim, Como trabalho, Ferramentas. Contato só pelo CTA. Menu completo a partir de 1024px (`lg`). Item ativo com traço de 2px em gradiente. CTA "Vamos conversar".
 - **Hero:** "Você vê o resultado. / Eu mostro o caminho inteiro.", com foto à direita e ticker só de texto (`itensTicker`).
-- **Projetos:** cada projeto é uma faixa com dois cortes diagonais no ângulo do logo (`FaixaCorte`, geometria em `.corte`):
-  do começo ao resultado. Ritmo: app de mochilas (larga), Focus e Fast Money (meias, cortes invertidos), Placas (larga),
-  e SouJunior no fim, sem cortes. Fundos com a mesma claridade e saturação em todas (OKLCH, `.corte--*`): só o matiz muda, e a cor
-  forte fica dentro das telas. Uma forma por projeto, tom sobre tom, só na fatia do resultado. Peças inclinadas com espessura
-  e sombra para a direita (referência: `Projetos UX UI Design/Modelo de mockup.png`); nada pode ser cortado: os cortes são
-  calculados pela largura de cada peça. Não inclinar fotos de pessoas. Link de todos: "Ver case →" (`VerCase`).
+- **Projetos:** cada projeto é um `CardProjeto` com um quadro de uma cor só (`Palco`), o nome gigante e bem suave ao fundo, na
+  horizontal e sem corte, e **um mockup inteiro por vez**: três etapas, do começo ao resultado. Mouse, toque ou teclado trocam a
+  etapa; a última escolhida fica. Ritmo: app de mochilas (larga), Focus e Fast Money (meias), Placas (larga) e SouJunior no fim.
+  Fundos com a mesma claridade e saturação (OKLCH, `.quadro--*`): só o matiz muda. Nada de telas de desktop na diagonal nem
+  mockup cortado. Mockups com cara de foto, modelados e renderizados em 3D (Blender), sem marca e com as telas do Figma sem
+  retoque: app = celular (render 3D, moldura titânio, -7°) sobre o tecido da mochila (`mochilas-fundo`, gerado por ela no Leonardo AI),
+  ficha flutuante no canto e palavra a 8% atrás do celular; só a tela troca,
+  com a palavra por cima em soft-light; notebook (Focus); monitor (Fast Money); Placas = o mesmo poste, só a placa troca
+  (Diagnóstico, Proposta, Teste com a foto real sobre o canto da placa); poste e ferragens iguais nas três.
+  Ao aparecer, as etapas passam uma vez (0→1→2); sem hover (toque), seguem girando até a pessoa escolher; nada disso com movimento reduzido. A imagem `estudo-escolhido` teve SaúdeBem (erro da IA) trocado por Focus Clínica e "Rotıra" por "Rotina". Link: "Ver case →" (`VerCase`).
+  Fontes 3D em `../Projetos UX UI Design/mockups-3d`. Marca d'água da Focus: "Landing Page". Fast Money: a mesma tela (confirmação do Pix) no wireframe, no protótipo de 2023 e na iteração de 2026.
   App de mochilas: o nome BeReady saiu e o novo não existe ainda; no site, "app de mochilas" (código e pastas seguem `beready`).
-  Rascunhos de baixa são do Fabiano: sempre creditar. `tela-*` são da média; a alta é `inicio-alta`; o rascunho é
-  `rascunho-celular` + `rascunho-sheet`. Focus: estudos de hero são ideias dela, geradas com IA. Passos de Luz não entra na Home.
+  Rascunhos de baixa são do Fabiano: sempre creditar. `tela-*` são da média. As fontes originais das cenas 3D (alta, rascunho, estudos da Focus,
+  fotos das placas) ficam em `../Projetos UX UI Design/mockups-3d/fontes`. Focus: estudos de hero são ideias dela, geradas com IA. Passos de Luz não entra na Home.
 - **Como trabalho:** fundo escuro, autoplay contínuo. O contorno do card ativo usa a mesma cor do número ativo. Pausa com hover
   (só mouse), foco por teclado ou toque. Sem botão de pausa (decisão dela). Não avança sozinho com movimento reduzido.
 - **Ferramentas:** 7 competências numa roda 3D (`useRoda`, 28° entre cards), todos os cards da mesma altura, sem borda

@@ -1,69 +1,99 @@
+import { Backpack } from 'lucide-react';
 import { CabecalhoSecao } from './CabecalhoSecao';
 import { Ancora } from './Ancora';
 import { VerCase } from './VerCase';
-import { FaixaCorte, type Etapa } from './FaixaCorte';
+import { CardProjeto, type Etapa } from './CardProjeto';
 import { rotas } from '../conteudo';
 
-// App de mochilas (nome ainda indefinido): a mesma tela Início nas três etapas.
+// App de mochilas (nome ainda indefinido): a mesma tela Início nas três etapas, no mesmo celular sobre o tecido da mochila.
+// Fundo gerado por ela no Leonardo AI; o celular é render 3D.
 const etapasMochila: [Etapa, Etapa, Etapa] = [
   {
     rotulo: 'Rascunho',
     nota: 'Por Fabiano, dev do projeto',
-    imagem: '/projetos/beready/rascunho-celular.webp',
-    alt: 'Rascunho da tela Início: situação de três mochilas e lista de compras, com uma seta para o detalhe de um item',
-    largura: 693,
-    altura: 1404,
-    detalhe: '/projetos/beready/rascunho-sheet.webp',
+    imagem: '/projetos/beready/celular-rascunho.webp',
+    alt: 'Celular com o rascunho da tela Início: situação de três mochilas, lista de compras e menu inferior',
+    largura: 900,
+    altura: 1440,
+    alto: 106,
+    base: -5,
   },
   {
-    rotulo: 'Média',
+    rotulo: 'Média fidelidade',
     nota: 'Minhas melhorias',
-    imagem: '/projetos/beready/tela-inicio.webp',
-    alt: 'Tela Início em média fidelidade: alerta de atenção, itens vencidos e vencendo, e as mochilas que precisam de revisão',
-    largura: 720,
-    altura: 1752,
+    imagem: '/projetos/beready/celular-media-v2.webp',
+    alt: 'Celular com a tela Início em média fidelidade: alerta de atenção, itens vencidos e vencendo, e as mochilas que precisam de revisão',
+    largura: 900,
+    altura: 1440,
+    alto: 106,
+    base: -5,
   },
   {
-    rotulo: 'Alta',
+    rotulo: 'Alta fidelidade',
     nota: 'Em andamento',
-    imagem: '/projetos/beready/inicio-alta.webp',
-    alt: 'Tela Início em alta fidelidade: três itens para resolver, com prazo, mochila e bolso de cada um',
-    largura: 804,
-    altura: 1840,
+    imagem: '/projetos/beready/celular-alta.webp',
+    alt: 'Celular com a tela Início em alta fidelidade: três itens para resolver, com prazo, mochila e bolso de cada um',
+    largura: 900,
+    altura: 1440,
+    alto: 106,
+    base: -5,
   },
 ];
+
+/** Ficha do app no canto do quadro, como a etiqueta de um case no Behance */
+const fichaMochilas = (
+  <div className="text-processo">
+    <div className="flex items-center gap-2.5">
+      <span className="grid h-9 w-9 place-items-center rounded-[10px] bg-[#173f4a] text-white" aria-hidden="true">
+        <Backpack size={18} strokeWidth={1.8} />
+      </span>
+      <span>
+        <span className="block text-[14px] font-semibold leading-tight">Mochilas de emergência</span>
+        <span className="block text-[12px] leading-tight text-secundario">App Android</span>
+      </span>
+    </div>
+    <dl className="mt-2.5 grid grid-cols-[auto_1fr] gap-x-4 gap-y-0.5 text-[12px] leading-snug">
+      <dt className="text-secundario">Disciplina</dt>
+      <dd className="font-medium">Product design</dd>
+      <dt className="text-secundario">Dev</dt>
+      <dd className="font-medium">Fabiano</dd>
+      <dt className="text-secundario">Status</dt>
+      <dd className="font-medium">Em andamento</dd>
+    </dl>
+  </div>
+);
 
 // Focus Clínica: ideias dela, imagens dos estudos geradas com IA.
 const etapasFocus: [Etapa, Etapa, Etapa] = [
   {
     rotulo: 'Direção explorada',
     nota: 'Ideia minha, gerada com IA',
-    imagem: '/projetos/focus-clinica/estudo-explorado.webp',
+    imagem: '/projetos/focus-clinica/notebook-explorado.webp',
     alt: 'Estudo de topo de página em verde e grafite, com a frase "Gestão e cuidado em perfeita harmonia"',
-    largura: 1080,
-    altura: 720,
-    escala: 0.52,
-    forma: 'janela',
+    largura: 1700,
+    altura: 1292,
+    alto: 104,
+    base: -4,
   },
   {
     rotulo: 'Direção escolhida',
     nota: 'Também com IA, já com a frase final',
-    imagem: '/projetos/focus-clinica/estudo-escolhido.webp',
+    imagem: '/projetos/focus-clinica/notebook-escolhido-v3.webp',
     alt: 'Estudo claro com uma médica sorrindo e a frase "Cuidar de pessoas também é organizar melhor"',
-    largura: 1080,
-    altura: 720,
-    escala: 0.52,
-    forma: 'janela',
+    largura: 1700,
+    altura: 1292,
+    alto: 104,
+    base: -4,
   },
   {
     rotulo: 'Página final',
     nota: 'Projeto fictício',
-    imagem: '/projetos/focus-clinica/pagina-topo.webp',
+    imagem: '/projetos/focus-clinica/notebook-final.webp',
     alt: 'Topo da landing page final da Focus Clínica, com a mesma frase e o painel de agendamentos',
-    largura: 1080,
-    altura: 720,
-    escala: 0.52,
-    forma: 'janela',
+    largura: 1700,
+    altura: 1292,
+    alto: 104,
+    base: -4,
   },
 ];
 
@@ -72,10 +102,12 @@ const etapasFastMoney: [Etapa, Etapa, Etapa] = [
   {
     rotulo: 'Wireframe',
     nota: 'Média fidelidade, 2023',
-    imagem: '/projetos/fast-money/monitor-confirmacao-wireframe.webp',
+    imagem: '/projetos/fast-money/monitor-confirmacao-wireframe-branco.webp',
     alt: 'Monitor com o wireframe da confirmação do Pix, com ícones de espaço reservado e textos provisórios',
     largura: 1800,
     altura: 1440,
+    alto: 91.25,
+    base: -1,
   },
   {
     rotulo: 'Protótipo',
@@ -84,6 +116,8 @@ const etapasFastMoney: [Etapa, Etapa, Etapa] = [
     alt: 'Monitor com a confirmação do Pix de 2023: resumo com valor, recebedor, CPF mascarado, banco e data',
     largura: 1800,
     altura: 1440,
+    alto: 91.25,
+    base: -1,
   },
   {
     rotulo: 'Iteração',
@@ -92,45 +126,49 @@ const etapasFastMoney: [Etapa, Etapa, Etapa] = [
     alt: 'Monitor com a confirmação do Pix de 2026: nome de quem vai receber em destaque e alerta de primeiro Pix para a chave',
     largura: 1800,
     altura: 1440,
+    alto: 91.25,
+    base: -1,
   },
 ];
 
-// Placas: fotos reais, sem pessoas (a inclinação 3D deformaria).
+// Placas: o mesmo poste, ângulo e posição (render 3D com as fotos das placas); só a placa troca.
+// No teste, a placa nova fica e entra a foto real da esquina.
 const etapasPlacas: [Etapa, Etapa, Etapa] = [
   {
-    rotulo: 'Placa antiga',
-    nota: 'A que já estava na rua',
-    imagem: '/projetos/placas-de-ruas/placa-antiga.webp',
-    alt: 'Placa antiga, azul e branca, com o nome da rua apagado',
-    largura: 840,
-    altura: 467,
-    escala: 0.62,
-    forma: 'foto',
-  },
-  {
-    rotulo: 'Placa nova',
-    nota: 'Cada elemento responde a uma dor',
-    imagem: '/projetos/placas-de-ruas/placa-redesenhada.webp',
-    alt: 'Placa redesenhada: nome da rua em letras grandes, numeração com seta de dois sentidos, ícones, bairro e CEP',
-    largura: 1800,
-    altura: 1356,
-    escala: 0.82,
-    forma: 'foto',
-  },
-  {
-    rotulo: 'Na esquina',
-    nota: 'Impressa e testada',
-    imagem: '/projetos/placas-de-ruas/placa-na-esquina.webp',
-    alt: 'Placa nova presa no poste, logo abaixo da placa antiga',
-    largura: 800,
+    rotulo: 'Diagnóstico',
+    nota: '6 de 8 motoristas tinham dificuldade',
+    imagem: '/projetos/placas-de-ruas/poste-v3-antiga.webp',
+    alt: 'Placa antiga no poste: faixa azul desbotada com o nome da rua em letra pequena, presa por um suporte enferrujado',
+    largura: 1500,
     altura: 1000,
-    forma: 'foto',
+    alto: 100,
+    base: 0,
+  },
+  {
+    rotulo: 'Proposta',
+    nota: 'Cada elemento responde a uma dor',
+    imagem: '/projetos/placas-de-ruas/poste-v3-nova.webp',
+    alt: 'Placa nova no poste: nome da rua em letras grandes, numeração 139 e 489 com seta de dois sentidos, ícones, bairro, CEP e cidade',
+    largura: 1500,
+    altura: 1000,
+    alto: 100,
+    base: 0,
+  },
+  {
+    rotulo: 'Teste',
+    nota: 'Impressa e instalada na esquina',
+    imagem: '/projetos/placas-de-ruas/poste-v3-teste.webp',
+    alt: 'Placa nova no poste e, sobre o canto dela, a foto real da placa instalada na esquina, logo abaixo da placa antiga',
+    largura: 1500,
+    altura: 1000,
+    alto: 100,
+    base: 0,
   },
 ];
 
 /**
  * Faixa no fim da seção: a experiência em squad multidisciplinar (Hackathon SouJunior).
- * Sem cortes, porque o destaque é a equipe.
+ * Com foto, porque o destaque é a equipe.
  */
 function DestaqueSquad() {
   return (
@@ -176,10 +214,10 @@ export function Projetos() {
           titulo="Projetos selecionados"
           apoio="Uma seleção de projetos que reúne desafios, descobertas e soluções desenvolvidas em diferentes contextos."
         />
-        {/* Ritmo: larga, duas menores lado a lado (com os cortes invertidos), larga */}
+        {/* Ritmo: larga, duas menores lado a lado, larga */}
         <div className="mt-12 grid gap-x-8 gap-y-20 lg:grid-cols-2 lg:gap-y-24">
           <div className="min-w-0 lg:col-span-2">
-            <FaixaCorte
+            <CardProjeto
               id="mochilas"
               nome="App de preparação de mochilas de emergência"
               categoria="Product Design · App mobile"
@@ -187,25 +225,32 @@ export function Projetos() {
               descricao="App que ajuda famílias a montar, organizar e manter mochilas de emergência, com controle de validade dos itens."
               href={rotas.beready}
               matiz="mochila"
+              palavra="Mochilas"
+              tamanho={33}
+              funde
+              fundo="/projetos/beready/mochilas-fundo.webp"
+              etiqueta={fichaMochilas}
               etapas={etapasMochila}
             />
           </div>
           <div className="min-w-0">
-            <FaixaCorte
+            <CardProjeto
               id="focus"
-              nome="Focus Clínica"
+              nome="Landing page Focus Clínica"
               categoria="UI/UX Design · SaaS"
               contexto="Voluntário · 2026"
               descricao="Landing page de um SaaS para clínicas. Única designer do time, acompanhei três devs na implementação."
               href={rotas.focusClinica}
               matiz="focus"
               meia
-              invertida
+              palavra="Landing Page"
+              tamanho={26.5}
+              aperto={0.82}
               etapas={etapasFocus}
             />
           </div>
           <div className="min-w-0">
-            <FaixaCorte
+            <CardProjeto
               id="fast-money"
               nome="Fast Money"
               categoria="UX/UI Design · Fintech"
@@ -214,19 +259,22 @@ export function Projetos() {
               href={rotas.fastMoney}
               matiz="fast"
               meia
-              palco={{ palavra: 'Fast Money', tamanho: 26.5, inicial: 2 }}
+              palavra="Fast Money"
+              tamanho={26.5}
               etapas={etapasFastMoney}
             />
           </div>
           <div className="min-w-0 lg:col-span-2">
-            <FaixaCorte
+            <CardProjeto
               id="placas"
               nome="Redesign de placas de ruas"
               categoria="UX Research · Design de informação"
               contexto="Extensão acadêmica · 2024"
-              descricao="Nova sinalização de ruas a partir de uma pesquisa em que 6 de 8 motoristas tinham dificuldade para se localizar."
+              descricao="Sinalização de ruas redesenhada a partir de pesquisa com motoristas, impressa e testada em campo."
               href={rotas.placas}
               matiz="placas"
+              palavra="Placas"
+              tamanho={22}
               etapas={etapasPlacas}
             />
           </div>

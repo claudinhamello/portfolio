@@ -13,6 +13,7 @@ import {
   Iniciar,
   LinhaDoTempo,
   Refinar,
+  Revisitar,
   Solucao,
 } from '../projetos/fast-money/Secoes';
 
@@ -24,6 +25,7 @@ const secoesMenu: ItemMenu[] = [
   { id: 'entender', rotulo: 'Entender', href: '#entender' },
   { id: 'iniciar', rotulo: 'Design', href: '#iniciar' },
   { id: 'refinar', rotulo: 'Refinar', href: '#refinar' },
+  { id: 'revisitar', rotulo: '2026', href: '#revisitar' },
   { id: 'solucao', rotulo: 'Solução', href: '#solucao' },
   { id: 'aprender', rotulo: 'Aprender', href: '#aprender' },
 ];
@@ -35,7 +37,7 @@ const secoesRodape = [
   { rotulo: 'Contato', href: '#contato' },
 ];
 
-const idsObservados = ['contexto', 'entender', 'iniciar', 'refinar', 'solucao', 'aprender', 'contato'];
+const idsObservados = ['contexto', 'entender', 'iniciar', 'refinar', 'revisitar', 'solucao', 'aprender', 'contato'];
 
 // Destaques do Fast Money: azul-marinho #214177 (cor das telas) e azul médio #3A6EA5, em "R G B"
 const coresDoProjeto = { '--acento': '33 65 119', '--acento-2': '58 110 165' } as CSSProperties;
@@ -65,6 +67,7 @@ export function FastMoney() {
         <Entender />
         <Iniciar />
         <Refinar />
+        <Revisitar />
         <Solucao />
         <Aprender />
         <Contato />

@@ -32,7 +32,7 @@ export const hero = {
 export const ficha = [
   { rotulo: 'Meu papel', texto: 'UX/UI: pesquisa, fluxos, protótipo, testes de usabilidade e decisões de experiência' },
   { rotulo: 'Equipe', texto: 'Eu no design e Fabiano no desenvolvimento Android nativo' },
-  { rotulo: 'Ferramentas', texto: 'Figma, Material Design 3, Google Forms, Trello e IA como apoio à análise' },
+  { rotulo: 'Ferramentas', texto: 'Figma, Material Design 3, Google Forms, Trello, IA como apoio à análise e Leonardo AI na imagem de apresentação' },
   { rotulo: 'Período', texto: 'Pesquisa e testes em 2026 · hoje na alta fidelidade' },
 ];
 
@@ -225,6 +225,10 @@ export const designSystem = {
     },
   },
 };
+
+// Onde usei IA (texto a partir do que ela contou)
+export const ia =
+  'Usei IA como apoio na análise das entrevistas e dos testes de usabilidade, e no protótipo de alta fidelidade, para criar as telas do fluxo, sempre a partir das telas de média fidelidade que eu já tinha. A imagem de fundo do tecido da mochila, usada na apresentação do projeto no portfólio, foi gerada no Leonardo AI.';
 
 export const proximosPassos = {
   rotulo: 'Próximos passos',

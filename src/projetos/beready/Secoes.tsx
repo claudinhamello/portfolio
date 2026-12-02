@@ -1,8 +1,8 @@
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, Sparkles } from 'lucide-react';
 import { CabecalhoCase } from '../CabecalhoCase';
 import { Celular3D } from '../Celular';
 import { ImagemComReserva } from '../../components/ImagemComReserva';
-import { designSystem, equipe, ficha, hero, links, pesquisa, problema, proximosPassos } from './dados';
+import { designSystem, equipe, ficha, hero, ia, links, pesquisa, problema, proximosPassos } from './dados';
 
 const container = 'mx-auto max-w-pagina px-5 sm:px-8';
 const card = 'rounded-3xl border border-nevoa bg-white';
@@ -213,6 +213,13 @@ export function ProximosPassos() {
             </li>
           ))}
         </ul>
+        <aside className="mt-14 max-w-2xl rounded-3xl border border-dashed border-acento/35 p-7">
+          <h3 className="flex items-center gap-2 font-sans text-[13px] font-semibold uppercase tracking-[0.16em] text-acento">
+            <Sparkles className="h-4 w-4" aria-hidden="true" />
+            Onde usei IA neste projeto
+          </h3>
+          <p className="mt-3 text-[16px] leading-relaxed text-secundario">{ia}</p>
+        </aside>
       </div>
     </section>
   );
