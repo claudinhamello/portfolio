@@ -9,9 +9,9 @@ const pasta2026 = '/projetos/fast-money/2026';
 
 export const links = {
   prototipoMobile:
-    'https://www.figma.com/design/6W9joazr9xSCg9YpfkoJTB/Site----Fluxo-de-transfer%C3%AAncia-de-saldo-para-banco?node-id=1101-2&t=oU7F4ZRQyD1jkfHo-1',
+    'https://www.figma.com/proto/6W9joazr9xSCg9YpfkoJTB/Site----Fluxo-de-transfer%C3%AAncia-de-saldo-para-banco?node-id=1101-128&t=Fk59eGVf7a777UnX-1&scaling=min-zoom&content-scaling=fixed&page-id=1094%3A2378&starting-point-node-id=1101%3A2',
   prototipoDesktop:
-    'https://www.figma.com/design/6W9joazr9xSCg9YpfkoJTB/Site----Fluxo-de-transfer%C3%AAncia-de-saldo-para-banco?node-id=1102-486&t=oU7F4ZRQyD1jkfHo-1',
+    'https://www.figma.com/proto/6W9joazr9xSCg9YpfkoJTB/Site----Fluxo-de-transfer%C3%AAncia-de-saldo-para-banco?node-id=1102-486&t=ymUo5iev4YRzmXB1-1&scaling=min-zoom&content-scaling=fixed&page-id=1094%3A2377&starting-point-node-id=1102%3A486&show-proto-sidebar=1',
 };
 
 export const hero = {

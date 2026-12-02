@@ -1,4 +1,4 @@
-import { ArrowUpRight, Check } from 'lucide-react';
+import { ArrowUpRight, Check, Sparkles } from 'lucide-react';
 import { CabecalhoCase } from '../CabecalhoCase';
 import { Navegador } from '../Navegador';
 import { ImagemComReserva } from '../../components/ImagemComReserva';
@@ -385,6 +385,13 @@ export function Aprendizados() {
             <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
           </a>
         </div>
+        <aside className="mt-14 max-w-2xl rounded-3xl bg-white/10 p-7">
+          <h3 className="flex items-center gap-2 font-sans text-[13px] font-semibold uppercase tracking-[0.16em] text-gelo">
+            <Sparkles className="h-4 w-4" aria-hidden="true" />
+            Onde usei IA neste projeto
+          </h3>
+          <p className="mt-3 text-[16px] leading-relaxed text-white/85">{aprendizados.ia}</p>
+        </aside>
       </div>
     </section>
   );

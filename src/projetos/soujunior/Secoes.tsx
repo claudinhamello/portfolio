@@ -142,7 +142,7 @@ export function Squad() {
               <div className={`-mx-6 -mt-6 flex h-44 items-end justify-center ${fundoJogo}`}>
                 <img
                   src={p.imagem}
-                  alt=""
+                  alt={p.alt}
                   loading="lazy"
                   className="h-36 w-auto translate-y-2 object-contain [image-rendering:pixelated]"
                 />

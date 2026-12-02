@@ -39,16 +39,19 @@ const competencias: Competencia[] = [
   {
     titulo: 'UX/UI Design',
     ferramentas: ['figma', 'figmaAi', 'figjam', 'miro', 'materialThemeBuilder'],
+    nota: 'Interfaces do wireframe à alta fidelidade, com componentes reutilizáveis.',
     usadoEm: 'todos'
   },
   {
     titulo: 'Pesquisa com usuários',
     ferramentas: ['googleForms', 'notion', 'trello', 'googleKeep', 'miro'],
+    nota: 'Entrevistas, questionários e síntese em mapas de empatia e personas.',
     usadoEm: ['App de mochilas', 'Fast Money', 'Wok Saudável'],
   },
   {
     titulo: 'Arquitetura da informação',
     ferramentas: ['figjam', 'miro'],
+    nota: 'Fluxos, mapas de navegação e organização do conteúdo antes das telas.',
     usadoEm: ['App de mochilas', 'Fast Money', 'Wok Saudável'],
   },
   {
@@ -60,16 +63,19 @@ const competencias: Competencia[] = [
   {
     titulo: 'Wireframes e prototipação',
     ferramentas: ['figma'],
+    nota: 'Do esboço em papel ao protótipo navegável para testar com usuários.',
     usadoEm: ['App de mochilas', 'Fast Money', 'Wok Saudável', 'Focus Clínica', 'SouJunior', 'Passos de Luz'],
   },
   {
     titulo: 'Design systems',
     ferramentas: ['material3', 'figma'],
+    nota: 'Variáveis de cor Light e Dark, tipografia e componentes com auto layout.',
     usadoEm: ['App de mochilas', 'Fast Money', 'Wok Saudável', 'Focus Clínica', 'SouJunior'],
   },
   {
     titulo: 'Testes de usabilidade',
     ferramentas: ['figma', 'googleForms'],
+    nota: 'Testes moderados e remotos, com roteiro e síntese dos achados.',
     usadoEm: ['App de mochilas', 'Fast Money', 'Wok Saudável'],
   },
 ];

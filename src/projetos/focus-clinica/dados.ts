@@ -181,6 +181,7 @@ export const resultado = {
 
 export const aprendizados = {
   rotulo: 'Aprendizados',
+  ia: 'Usei IA do início ao fim: para ler o briefing, definir a direção visual, criar a imagem da enfermeira e gerar as três versões do protótipo de alta fidelidade.',
   titulo: 'O que levo deste projeto.',
   reflexoes: [
     {

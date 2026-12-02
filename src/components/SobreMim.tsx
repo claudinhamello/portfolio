@@ -1,3 +1,4 @@
+import { ArrowUpRight } from 'lucide-react';
 import { contato } from '../conteudo';
 
 const valores = [
@@ -48,13 +49,12 @@ export function SobreMim() {
         <a
           href={contato.linkedin}
           target="_blank"
-          rel="noreferrer"
+          rel="noopener noreferrer"
           className="btn-acao group mt-12 px-8 py-4 text-[15px]"
         >
           Conheça minha trajetória
-          <span aria-hidden="true" className="transition-transform group-hover:translate-x-1">
-            →
-          </span>
+          <span className="sr-only"> (abre o LinkedIn em outra aba)</span>
+          <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
         </a>
       </div>
     </section>

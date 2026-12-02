@@ -7,6 +7,7 @@ import { FastMoney } from './paginas/FastMoney';
 import { Placas } from './paginas/Placas';
 import { WokSaudavel } from './paginas/WokSaudavel';
 import { SouJunior } from './paginas/SouJunior';
+import { NaoEncontrada } from './paginas/NaoEncontrada';
 import { rotas } from './conteudo';
 
 export default function App() {
@@ -23,8 +24,8 @@ export default function App() {
         <Route path={rotas.placas} element={<Placas />} />
         <Route path={rotas.wok} element={<WokSaudavel />} />
         <Route path={rotas.soujunior} element={<SouJunior />} />
-        {/* Endereço que não existe: volta para a Home */}
-        <Route path="*" element={<Navigate to={rotas.home} replace />} />
+        {/* Endereço que não existe */}
+        <Route path="*" element={<NaoEncontrada />} />
       </Routes>
     </BrowserRouter>
   );
