@@ -254,8 +254,8 @@ export function Projetos() {
               id="fast-money"
               nome="Fast Money"
               categoria="UX/UI Design · Fintech"
-              contexto="Certificação Google UX · 2023 · Iteração em 2026"
-              descricao="App responsivo de transferência via Pix, do erro de destinatário ao saldo insuficiente."
+              contexto="Certificação Google UX · 2023 · redesign 2026"
+              descricao="Fluxo de Pix responsivo, do erro de destinatário ao saldo insuficiente, revisitado em 2026 com pesquisa de mercado e funcionalidades novas."
               href={rotas.fastMoney}
               matiz="fast"
               meia

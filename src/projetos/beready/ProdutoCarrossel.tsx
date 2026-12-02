@@ -94,7 +94,7 @@ export function ProdutoCarrossel() {
                 pointerEvents: visivel ? 'auto' : 'none',
               }}
             >
-              <Celular src={t.imagem} altura={t.altura} alt={d === 0 ? `Tela do app: ${t.titulo}` : ''} />
+              <Celular src={t.imagem} altura={t.altura} alt={d === 0 ? t.alt : ''} />
             </div>
           );
         })}

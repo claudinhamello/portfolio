@@ -1,3 +1,5 @@
 {
+  "cleanUrls": true,
+  "redirects": [{ "source": "/beready-app", "destination": "/app-de-mochilas", "permanent": true }],
   "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
 }

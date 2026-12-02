@@ -49,22 +49,26 @@ export const squad = {
     {
       papel: 'Product Manager',
       imagem: `${pasta}/personagem-pm.webp`,
+      alt: 'Personagem ilustrado que representa a Product Manager da squad',
       texto: 'Conduziu a direção da LP a partir do briefing e aprovou a versão final do design.',
     },
     {
       papel: 'UX/UI Designer',
       imagem: `${pasta}/personagem-ux-ui.webp`,
+      alt: 'Personagem ilustrado que representa a UX/UI Designer da squad',
       texto: 'Meu papel: a LP no desktop e no mobile, o protótipo interativo e o handoff para os devs.',
       eu: true,
     },
     {
       papel: 'Developers',
       imagem: `${pasta}/personagem-dev.webp`,
+      alt: 'Personagem ilustrado que representa os desenvolvedores da squad',
       texto: 'Implementaram a LP. Acompanhei de perto para que o código seguisse fielmente o Figma.',
     },
     {
       papel: 'QA',
       imagem: `${pasta}/personagem-qa.webp`,
+      alt: 'Personagem ilustrado que representa o QA da squad',
       texto: 'Testaram a entrega antes da submissão.',
     },
   ],

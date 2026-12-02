@@ -181,6 +181,8 @@ export const resultado = {
 
 export const aprendizados = {
   rotulo: 'Aprendizados',
+  // Texto que ela vai escrever
+  ia: '[A CLAUDIA VAI ESCREVER]',
   titulo: 'O que levo deste projeto.',
   reflexoes: [
     {
