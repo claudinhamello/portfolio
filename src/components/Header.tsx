@@ -11,9 +11,15 @@ interface HeaderProps {
   inicio: ItemMenu;
   /** Seções da página atual que entram no menu depois de "Projetos" (o contato fica no botão "Vamos conversar") */
   secoes: ItemMenu[];
+  /** Menu completo só a partir de 1280px (xl), para páginas com muitas seções; nas demais, a partir de 1024px (lg) */
+  menuCompletoXl?: boolean;
 }
 
-export function Header({ secaoAtiva, inicio, secoes }: HeaderProps) {
+export function Header({ secaoAtiva, inicio, secoes, menuCompletoXl = false }: HeaderProps) {
+  // Classes completas (o Tailwind precisa achá-las no código)
+  const bp = menuCompletoXl
+    ? { mostrar: 'xl:block', mostrarCta: 'xl:inline-flex', esconder: 'xl:hidden' }
+    : { mostrar: 'lg:block', mostrarCta: 'lg:inline-flex', esconder: 'lg:hidden' };
   const [rolou, setRolou] = useState(false);
   const [submenuAberto, setSubmenuAberto] = useState(false);
   const [mobileAberto, setMobileAberto] = useState(false);
@@ -136,7 +142,7 @@ export function Header({ secaoAtiva, inicio, secoes }: HeaderProps) {
         </Ancora>
 
         {/* Navegação — desktop */}
-        <nav aria-label="Principal" className="hidden lg:block">
+        <nav aria-label="Principal" className={`hidden ${bp.mostrar}`}>
           <ul className="flex items-center gap-8 xl:gap-10">
             <li>
               <Ancora
@@ -223,7 +229,7 @@ export function Header({ secaoAtiva, inicio, secoes }: HeaderProps) {
         </nav>
 
         {/* CTA — desktop */}
-        <a href="#contato" className="btn-acao hidden whitespace-nowrap px-6 py-3 text-[15px] shadow-none hover:shadow-none lg:inline-flex">
+        <a href="#contato" className={`btn-acao hidden whitespace-nowrap px-6 py-3 text-[15px] shadow-none hover:shadow-none ${bp.mostrarCta}`}>
           Vamos conversar
         </a>
 
@@ -231,7 +237,7 @@ export function Header({ secaoAtiva, inicio, secoes }: HeaderProps) {
         <button
           ref={botaoMobileRef}
           type="button"
-          className="inline-flex h-11 w-11 items-center justify-center rounded-full lg:hidden"
+          className={`inline-flex h-11 w-11 items-center justify-center rounded-full ${bp.esconder}`}
           aria-expanded={mobileAberto}
           aria-controls="menu-mobile"
           aria-label={mobileAberto ? 'Fechar menu' : 'Abrir menu'}
@@ -244,7 +250,7 @@ export function Header({ secaoAtiva, inicio, secoes }: HeaderProps) {
       {/* Painel — mobile */}
       <div
         id="menu-mobile"
-        className={`pointer-events-auto mx-auto mt-3 max-w-conteudo lg:hidden ${mobileAberto ? 'block' : 'hidden'}`}
+        className={`pointer-events-auto mx-auto mt-3 max-w-conteudo ${bp.esconder} ${mobileAberto ? 'block' : 'hidden'}`}
       >
         <nav aria-label="Principal (celular)" className="vidro-liquido rounded-[28px] p-5">
           <ul className="flex flex-col gap-1">

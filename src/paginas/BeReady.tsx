@@ -15,6 +15,7 @@ import {
 } from '../projetos/beready/Secoes';
 import { ProdutoCarrossel } from '../projetos/beready/ProdutoCarrossel';
 import { Iteracoes } from '../projetos/beready/Iteracoes';
+import { AltaFidelidade } from '../projetos/beready/AltaFidelidade';
 
 // "Início" volta para a Home
 const inicio: ItemMenu = { id: 'home', rotulo: 'Início', href: rotas.home };
@@ -24,6 +25,7 @@ const secoesMenu: ItemMenu[] = [
   { id: 'pesquisa', rotulo: 'Pesquisa', href: '#pesquisa' },
   { id: 'produto', rotulo: 'O produto', href: '#produto' },
   { id: 'iteracoes', rotulo: 'Iterações', href: '#iteracoes' },
+  { id: 'alta-fidelidade', rotulo: 'Alta fidelidade', href: '#alta-fidelidade' },
   { id: 'design-system', rotulo: 'Design system', href: '#design-system' },
 ];
 
@@ -36,7 +38,7 @@ const secoesRodape = [
   { rotulo: 'Contato', href: '#contato' },
 ];
 
-const idsObservados = ['problema', 'pesquisa', 'produto', 'iteracoes', 'design-system', 'proximos-passos', 'equipe', 'contato'];
+const idsObservados = ['problema', 'pesquisa', 'produto', 'iteracoes', 'alta-fidelidade', 'design-system', 'proximos-passos', 'equipe', 'contato'];
 
 // Destaques do app de mochilas (roxo e azul-petróleo do app), em "R G B". O resto segue o portfólio.
 const coresDoProjeto = { '--acento': '103 78 170', '--acento-2': '14 89 100' } as CSSProperties;
@@ -57,7 +59,8 @@ export function BeReady() {
       <a href="#conteudo" className="skip-link">
         Pular para o conteúdo
       </a>
-      <Header secaoAtiva={secaoAtiva} inicio={inicio} secoes={secoesMenu} />
+      {/* Cinco seções no menu: abaixo de 1280px elas não cabem ao lado do botão, então vira hambúrguer */}
+      <Header secaoAtiva={secaoAtiva} inicio={inicio} secoes={secoesMenu} menuCompletoXl />
       <main id="conteudo" tabIndex={-1} className="outline-none">
         <HeroBeReady />
         <FichaProjeto />
@@ -65,6 +68,7 @@ export function BeReady() {
         <Pesquisa />
         <ProdutoCarrossel />
         <Iteracoes />
+        <AltaFidelidade />
         <DesignSystem />
         <ProximosPassos />
         <Equipe />
