@@ -247,6 +247,7 @@
 .quadro--focus { --tom-0: #ebf5f0; --tom-1: #daebe3; --tom-2: #c6ded2; }
 .quadro--fast { --tom-0: #edf3fb; --tom-1: #dee7f5; --tom-2: #cbd9ec; }
 .quadro--placas { --tom-0: #f1f3f5; --tom-1: #e3e6ea; --tom-2: #d3d8de; }
+.quadro--soujunior { --tom-0: #f3f1fa; --tom-1: #e7e4f4; --tom-2: #d9d4ea; }
 .cartao-projeto {
   container-type: inline-size;
 }
@@ -329,10 +330,27 @@
   box-shadow: 0 2.4cqw 4cqw -1.6cqw rgba(18, 48, 77, 0.45);
 }
 /* Mesma cena nas três etapas: a nova aparece por cima e só depois a anterior some */
-.palco--funde .palco-peca:not([data-lado='fora']) { --x: 0cqw; --z: 1; }
+.palco--funde .palco-peca { --x: 0cqw; --z: 1; }
 .palco--funde .palco-peca[data-lado='antes'],
 .palco--funde .palco-peca[data-lado='depois'] { transition-delay: 0s, 0.35s; }
-.palco-peca[data-lado='fora'] { --y: 12cqw; opacity: 0; }
+
+/* ---------- Entrada dos cards de projeto ---------- */
+/* Uma vez só, quando o card aparece: imagem (e título), depois etapas, depois texto e link, 120 ms entre os grupos.
+   --atraso adia o card da direita nas duplas. */
+.cartao-projeto .entrada {
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: calc(var(--atraso, 0ms) + var(--passo, 0) * 120ms);
+}
+.cartao-projeto .entrada--2 { --passo: 1; }
+.cartao-projeto .entrada--3 { --passo: 2; }
+.cartao-projeto[data-entrou] .entrada {
+  opacity: 1;
+  transform: none;
+}
 
 /* ---------- Vapor (Wok Saudável) ---------- */
 @keyframes vapor {
@@ -382,6 +400,12 @@
   }
   .pilula--entra {
     animation: none;
+  }
+  /* Entrada dos projetos: só um fade curto, sem deslocamento nem sequência */
+  .cartao-projeto .entrada {
+    transform: none;
+    transition: opacity 0.2s ease !important;
+    transition-delay: 0s;
   }
   *,
   *::before,

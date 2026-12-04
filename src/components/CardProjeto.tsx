@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type PointerEvent, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type CSSProperties, type PointerEvent, type ReactNode } from 'react';
 import { Ancora } from './Ancora';
 import { VerCase } from './VerCase';
 import { Palco } from './Palco';
@@ -20,7 +20,7 @@ export interface Etapa {
 }
 
 /** Matizes dos quadros (tons no index.css): mesma luz e mesma saturação, só a cor muda */
-export type Matiz = 'mochila' | 'focus' | 'fast' | 'placas';
+export type Matiz = 'mochila' | 'focus' | 'fast' | 'placas' | 'soujunior';
 
 interface Props {
   id: string;
@@ -39,6 +39,8 @@ interface Props {
   aperto?: number;
   /** Etapa em cena ao chegar na seção */
   inicial?: number;
+  /** Atraso da entrada, em ms (card da direita numa dupla) */
+  atraso?: number;
   /** A cena é a mesma nas três etapas (só o aparelho muda): troca sem movimento */
   funde?: boolean;
   /** Foto de fundo do quadro e ficha flutuante (ver Palco) */
@@ -65,15 +67,20 @@ export function CardProjeto({
   tamanho,
   aperto = 1,
   inicial = 2,
+  atraso = 0,
   funde = false,
   fundo,
   etiqueta,
   etapas,
 }: Props) {
+  const cartao = useRef<HTMLElement>(null);
   const quadro = useRef<HTMLDivElement>(null);
-  const [aberta, setAberta] = useState(false);
+  const [entrou, setEntrou] = useState(false);
   const [vista, setVista] = useState(false);
-  const [ativa, setAtiva] = useState(inicial);
+  // Com movimento, o card entra na primeira etapa e passa uma vez pelas três; sem movimento, já entra na escolhida
+  const [ativa, setAtiva] = useState(() =>
+    matchMedia('(prefers-reduced-motion: reduce)').matches ? inicial : 0,
+  );
   // Depois que a pessoa escolhe uma etapa, nada mais troca sozinho
   const escolheu = useRef(false);
   const escolher = (i: number) => {
@@ -81,34 +88,45 @@ export function CardProjeto({
     setAtiva(i);
   };
 
+  // Entrada: uma vez só, quando 20% do card aparece (imagem, depois etapas, depois texto; ver .entrada no index.css)
   useEffect(() => {
-    const el = quadro.current;
+    const el = cartao.current;
     if (!el) return;
     const obs = new IntersectionObserver(
       ([e]) => {
-        setVista(e.isIntersecting);
-        if (e.isIntersecting) setAberta(true);
+        if (!e.isIntersecting) return;
+        setEntrou(true);
+        obs.disconnect();
       },
-      { threshold: 0.45 },
+      { threshold: 0.2 },
     );
     obs.observe(el);
     return () => obs.disconnect();
   }, []);
 
-  // Sem movimento reduzido: na primeira vez que o card aparece, as três etapas passam uma vez (mostra que a imagem muda).
-  // Em telas sem hover (toque), depois disso elas seguem girando enquanto o card está visível.
+  useEffect(() => {
+    const el = quadro.current;
+    if (!el) return;
+    const obs = new IntersectionObserver(([e]) => setVista(e.isIntersecting), { threshold: 0.45 });
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, []);
+
+  // Terminada a entrada, as etapas passam uma vez (mostra que a imagem muda) e o card fica parado, reagindo só ao mouse.
+  // Em telas sem hover (toque), elas seguem girando enquanto o quadro está visível, até a pessoa escolher uma.
+  // Nada disso com movimento reduzido.
   const [girando, setGirando] = useState(false);
   useEffect(() => {
-    if (!aberta || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const passos = [0, 1, 2].map((i, n) =>
+    if (!entrou || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const passos = [1, 2].map((i, n) =>
       setTimeout(() => {
         if (escolheu.current) return;
         setAtiva(i);
-        if (n === 2 && matchMedia('(hover: none)').matches) setGirando(true);
-      }, 400 + n * 1300),
+        if (i === 2 && matchMedia('(hover: none)').matches) setGirando(true);
+      }, atraso + 1100 + n * 1600),
     );
     return () => passos.forEach(clearTimeout);
-  }, [aberta]);
+  }, [entrou, atraso]);
   useEffect(() => {
     if (!girando || !vista) return;
     const id = setInterval(() => {
@@ -123,23 +141,29 @@ export function CardProjeto({
   };
 
   return (
-    <article aria-labelledby={`projeto-${id}`} className="cartao-projeto flex h-full flex-col">
-      <p className="text-[13px] font-semibold uppercase tracking-[0.12em] text-roxo">{categoria}</p>
+    <article
+      ref={cartao}
+      aria-labelledby={`projeto-${id}`}
+      data-entrou={entrou || undefined}
+      className="cartao-projeto flex h-full flex-col"
+      style={{ '--atraso': `${atraso}ms` } as CSSProperties}
+    >
+      <p className="entrada text-[13px] font-semibold uppercase tracking-[0.12em] text-roxo">{categoria}</p>
       {/* Abaixo do título da seção (38/44px) na hierarquia */}
-      <h3 id={`projeto-${id}`} className="mt-2 text-[28px] leading-tight text-processo sm:text-[32px]">
+      <h3 id={`projeto-${id}`} className="entrada mt-2 text-[28px] leading-tight text-processo sm:text-[32px]">
         {nome}
       </h3>
-      <p className="mt-1 text-[14px] font-medium text-secundario">{contexto}</p>
+      <p className="entrada mt-1 text-[14px] font-medium text-secundario">{contexto}</p>
 
       <div
         ref={quadro}
-        className={`quadro quadro--${matiz} ${meia ? 'quadro--meio' : ''} relative mt-6 shrink-0 overflow-hidden rounded-3xl`}
+        className={`entrada quadro quadro--${matiz} ${meia ? 'quadro--meio' : ''} relative mt-6 shrink-0 overflow-hidden rounded-3xl`}
       >
-        <Palco palavra={palavra} tamanho={tamanho} aperto={aperto} etapas={etapas} ativa={ativa} aberta={aberta} funde={funde} fundo={fundo} etiqueta={etiqueta} aoFocar={escolher} />
+        <Palco palavra={palavra} tamanho={tamanho} aperto={aperto} etapas={etapas} ativa={ativa} funde={funde} fundo={fundo} etiqueta={etiqueta} aoFocar={escolher} />
       </div>
 
       {/* Legenda: também é o controle por teclado e toque */}
-      <ul className="mt-4 grid grid-cols-3 gap-3 sm:gap-6" aria-label={`Etapas: ${nome}`}>
+      <ul className="entrada entrada--2 mt-4 grid grid-cols-3 gap-3 sm:gap-6" aria-label={`Etapas: ${nome}`}>
         {etapas.map((e, i) => (
           <li key={e.rotulo}>
             <button
@@ -164,7 +188,7 @@ export function CardProjeto({
       </ul>
 
       {/* Texto de apoio e, embaixo dele, o link do case: igual em todos os cards */}
-      <div className="mt-6 flex flex-1 flex-col justify-between gap-4">
+      <div className="entrada entrada--3 mt-6 flex flex-1 flex-col justify-between gap-4">
         <p className="max-w-2xl text-[17px] leading-relaxed text-secundario">{descricao}</p>
         <Ancora href={href} aria-label={`Ver case: ${nome}`} className="group inline-block shrink-0 self-start focus-visible:outline-roxo">
           <VerCase />
