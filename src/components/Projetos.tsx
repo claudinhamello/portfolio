@@ -1,7 +1,5 @@
 import { Backpack } from 'lucide-react';
 import { CabecalhoSecao } from './CabecalhoSecao';
-import { Ancora } from './Ancora';
-import { VerCase } from './VerCase';
 import { CardProjeto, type Etapa } from './CardProjeto';
 import { rotas } from '../conteudo';
 
@@ -132,7 +130,7 @@ const etapasFastMoney: [Etapa, Etapa, Etapa] = [
 ];
 
 // Placas: o mesmo poste, ângulo e posição (render 3D com as fotos das placas); só a placa troca.
-// No teste, a placa nova fica e entra a foto real da esquina.
+// No teste, a placa nova fica e entra a foto real da esquina, ao lado da placa (montada à parte, ver mockups-3d).
 const etapasPlacas: [Etapa, Etapa, Etapa] = [
   {
     rotulo: 'Diagnóstico',
@@ -141,7 +139,7 @@ const etapasPlacas: [Etapa, Etapa, Etapa] = [
     alt: 'Placa antiga no poste: faixa azul desbotada com o nome da rua em letra pequena, presa por um suporte enferrujado',
     largura: 1500,
     altura: 1000,
-    alto: 100,
+    alto: 90,
     base: 0,
   },
   {
@@ -151,58 +149,57 @@ const etapasPlacas: [Etapa, Etapa, Etapa] = [
     alt: 'Placa nova no poste: nome da rua em letras grandes, numeração 139 e 489 com seta de dois sentidos, ícones, bairro, CEP e cidade',
     largura: 1500,
     altura: 1000,
-    alto: 100,
+    alto: 90,
     base: 0,
   },
   {
     rotulo: 'Teste',
     nota: 'Impressa e instalada na esquina',
-    imagem: '/projetos/placas-de-ruas/poste-v3-teste.webp',
-    alt: 'Placa nova no poste e, sobre o canto dela, a foto real da placa instalada na esquina, logo abaixo da placa antiga',
+    imagem: '/projetos/placas-de-ruas/poste-v3-teste-meia.webp',
+    alt: 'Placa nova no poste e, ao lado dela, a foto real da placa instalada na esquina, logo abaixo da placa antiga',
     largura: 1500,
     altura: 1000,
-    alto: 100,
+    alto: 90,
     base: 0,
   },
 ];
 
-/**
- * Faixa no fim da seção: a experiência em squad multidisciplinar (Hackathon SouJunior).
- * Com foto, porque o destaque é a equipe.
- */
-function DestaqueSquad() {
-  return (
-    <Ancora
-      href={rotas.soujunior}
-      className="group mt-20 grid overflow-hidden rounded-3xl border border-nevoa bg-white transition duration-300 hover:-translate-y-1 hover:border-roxo/40 hover:shadow-[0_24px_50px_-30px_rgba(18,59,90,0.45)] md:grid-cols-[1.05fr_1fr] lg:mt-24"
-    >
-      <img
-        src="/projetos/soujunior/daily-squad.webp"
-        alt="Daily da Squad DevLevelUp por videochamada, com nove integrantes"
-        loading="lazy"
-        width={1600}
-        height={739}
-        className="h-full min-h-[200px] w-full object-cover object-left"
-      />
-      <div className="flex flex-col justify-center p-6 sm:p-8 lg:p-10">
-        <p className="text-[13px] font-semibold uppercase tracking-[0.12em] text-roxo">Experiência em squad · Hackathon SouJunior 2026</p>
-        <h3 className="mt-2 text-[28px] leading-tight text-processo sm:text-[32px]">Minha primeira squad multidisciplinar</h3>
-        <p className="mt-3 text-[15px] leading-relaxed text-secundario">
-          15 dias com PM, PO, mentor, devs e QA para criar a landing page de doações da comunidade. Do kickoff às dailys e ao
-          handoff, acompanhando os devs até a entrega.
-        </p>
-        <ul className="mt-5 flex flex-wrap gap-2" aria-label="Competências">
-          {['Trabalho em squad', 'UI Design', 'Handoff com devs'].map((t) => (
-            <li key={t} className="rounded-full bg-nevoa px-3 py-1 text-[12px] font-semibold text-processo">
-              {t}
-            </li>
-          ))}
-        </ul>
-        <VerCase className="mt-6" />
-      </div>
-    </Ancora>
-  );
-}
+// SouJunior: a mesma seção da LP ("Jornada de evolução") do wireframe à entrega, no monitor do Fast Money em 16:9 e na
+// diagonal (render 3D, ver mockups-3d/mon_sj.py). Na banca, o celular com a versão mobile entra em pé à frente do monitor,
+// na mesma cena. O "Lv." é a única referência ao tema de game.
+const pastaSouJunior = '/projetos/soujunior';
+const etapasSouJunior: [Etapa, Etapa, Etapa] = [
+  {
+    rotulo: 'Lv.1 · Wireframe',
+    nota: 'Estrutura em low-fi',
+    imagem: `${pastaSouJunior}/monitor-jornada-wireframe.webp`,
+    alt: 'Wireframe da seção Jornada de evolução da landing page Apoia-se da SouJunior.',
+    largura: 1800,
+    altura: 1440,
+    alto: 99,
+    base: -1,
+  },
+  {
+    rotulo: 'Lv.2 · Hi-fi',
+    nota: 'Tema RPG escolhido pelo time',
+    imagem: `${pastaSouJunior}/monitor-jornada-desktop.webp`,
+    alt: 'Seção Jornada de evolução em alta fidelidade, com cinco níveis de carreira em cards.',
+    largura: 1800,
+    altura: 1440,
+    alto: 99,
+    base: -1,
+  },
+  {
+    rotulo: 'Lv.3 · Banca',
+    nota: 'Desktop e mobile entregues',
+    imagem: `${pastaSouJunior}/monitor-celular-jornada.webp`,
+    alt: 'Seção Jornada de evolução no desktop e no celular, com o botão Desbloquear nível por R$2,00.',
+    largura: 1800,
+    altura: 1440,
+    alto: 99,
+    base: -1,
+  },
+];
 
 export function Projetos() {
   return (
@@ -214,7 +211,7 @@ export function Projetos() {
           titulo="Projetos selecionados"
           apoio="Uma seleção de projetos que reúne desafios, descobertas e soluções desenvolvidas em diferentes contextos."
         />
-        {/* Ritmo: larga, duas menores lado a lado, larga */}
+        {/* Ritmo: uma larga (app de mochilas) e duas duplas */}
         <div className="mt-12 grid gap-x-8 gap-y-20 lg:grid-cols-2 lg:gap-y-24">
           <div className="min-w-0 lg:col-span-2">
             <CardProjeto
@@ -259,12 +256,13 @@ export function Projetos() {
               href={rotas.fastMoney}
               matiz="fast"
               meia
+              atraso={150}
               palavra="Fast Money"
               tamanho={26.5}
               etapas={etapasFastMoney}
             />
           </div>
-          <div className="min-w-0 lg:col-span-2">
+          <div className="min-w-0">
             <CardProjeto
               id="placas"
               nome="Redesign de placas de ruas"
@@ -273,13 +271,29 @@ export function Projetos() {
               descricao="Sinalização de ruas redesenhada a partir de pesquisa com motoristas, impressa e testada em campo."
               href={rotas.placas}
               matiz="placas"
+              meia
               palavra="Placas"
-              tamanho={22}
+              tamanho={24}
               etapas={etapasPlacas}
             />
           </div>
+          <div className="min-w-0">
+            <CardProjeto
+              id="soujunior"
+              nome="Landing page Apoia-se da SouJunior"
+              categoria="UI/UX Design · Hackathon"
+              contexto="Squad DevLevelUp · 2026"
+              descricao="15 dias com PM, PO, mentor, devs e QA para criar a landing page de doações da comunidade. Do kickoff às dailies e ao handoff, acompanhando os devs até a entrega."
+              href={rotas.soujunior}
+              matiz="soujunior"
+              meia
+              atraso={150}
+              palavra="Level Up"
+              tamanho={26.5}
+              etapas={etapasSouJunior}
+            />
+          </div>
         </div>
-        <DestaqueSquad />
       </div>
     </section>
   );

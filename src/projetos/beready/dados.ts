@@ -325,7 +325,7 @@ export const designSystem = {
   rotulo: 'Design system',
   titulo: 'Uma base visual para a alta fidelidade.',
   texto:
-    'O design system da alta fidelidade parte do Material Design 3, com modo claro e escuro. Os componentes foram construídos junto com as telas de alta fidelidade: botões, cabeçalho e navegação em vidro, cards, chips, campos e avisos, sobre as fundações de tipografia e cores.',
+    'O protótipo de média fidelidade partiu do Material Design 3. O design system da alta fidelidade tem modo claro e escuro. Os componentes foram construídos junto com as telas de alta fidelidade: botões, cabeçalho e navegação em vidro, cards, chips, campos e avisos, sobre as fundações de tipografia e cores.',
   tipografia: {
     titulo: 'Tipografia',
     texto:

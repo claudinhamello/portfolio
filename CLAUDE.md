@@ -32,7 +32,8 @@ Objetivo: um portfólio "fora da caixa", que mostre processo e maturidade sem pa
 - SouJunior: hackathon de 15 dias (11–24/set/2026), Squad DevLevelUp. Destacar a primeira experiência em squad.
   A LP não venceu: não dizer que foi implementada. A outra pessoa de UX/UI só fez a ilustração do mascote:
   mostrar os fatos (backlog do Notion) sem nome nem crítica. Números das telas da LP não são afirmações do case.
-  Na Home, é a faixa no fim de Projetos (`DestaqueSquad` em `Projetos.tsx`).
+  Na Home, é um `CardProjeto` em dupla com Placas: a seção "Jornada de evolução" da LP no monitor 3D na diagonal
+  (wireframe, hi-fi e, na Lv.3, o monitor no mesmo lugar + celular 3D em pé à frente, na mesma cena), palavra "Level Up", etapas "Lv.1/2/3".
 - Placas: os números vêm da planilha de respostas (8 motoristas). Fotos sem EXIF (as originais tinham GPS).
 - Focus Clínica é fictício e voluntário: sempre deixar isso claro; números da landing page são ilustrativos.
 - Links: use `Ancora` (`#secao` na página; `/rota` ou `/#secao` para outra página, sem recarregar).
@@ -70,14 +71,16 @@ Vamos conversar → Rodapé. Os textos de cada seção estão nos componentes em
 - **Hero:** "Você vê o resultado. / Eu mostro o caminho inteiro.", com foto à direita e ticker só de texto (`itensTicker`).
 - **Projetos:** cada projeto é um `CardProjeto` com um quadro de uma cor só (`Palco`), o nome gigante e bem suave ao fundo, na
   horizontal e sem corte, e **um mockup inteiro por vez**: três etapas, do começo ao resultado. Mouse, toque ou teclado trocam a
-  etapa; a última escolhida fica. Ritmo: app de mochilas (larga), Focus e Fast Money (meias), Placas (larga) e SouJunior no fim.
-  Fundos com a mesma claridade e saturação (OKLCH, `.quadro--*`): só o matiz muda. Nada de telas de desktop na diagonal nem
-  mockup cortado. Mockups com cara de foto, modelados e renderizados em 3D (Blender), sem marca e com as telas do Figma sem
+  etapa; a última escolhida fica. Ritmo: app de mochilas (larga), duplas Focus + Fast Money e Placas + SouJunior.
+  Fundos com a mesma claridade e saturação (OKLCH, `.quadro--*`): só o matiz muda. Nada de telas de desktop na diagonal (exceção pedida por ela:
+  o monitor da SouJunior, `mon_sj.py`) nem mockup cortado. Mockups com cara de foto, modelados e renderizados em 3D (Blender), sem marca e com as telas do Figma sem
   retoque: app = celular (render 3D, moldura titânio, -7°) sobre o tecido da mochila (`mochilas-fundo`, gerado por ela no Leonardo AI),
   ficha flutuante no canto e palavra a 8% atrás do celular; só a tela troca,
   com a palavra por cima em soft-light; notebook (Focus); monitor (Fast Money); Placas = o mesmo poste, só a placa troca
-  (Diagnóstico, Proposta, Teste com a foto real sobre o canto da placa); poste e ferragens iguais nas três.
-  Ao aparecer, as etapas passam uma vez (0→1→2); sem hover (toque), seguem girando até a pessoa escolher; nada disso com movimento reduzido. A imagem `estudo-escolhido` teve SaúdeBem (erro da IA) trocado por Focus Clínica e "Rotıra" por "Rotina". Link: "Ver case →" (`VerCase`).
+  (Diagnóstico, Proposta, Teste com a foto real ao lado da placa, `poste-v3-teste-meia`); poste e ferragens iguais nas três.
+  Entrada uma vez só (20% visível): fade + 20px em 800ms, imagem → etapas → texto (120ms entre eles), card da direita +150ms;
+  terminada a entrada, as etapas passam uma vez (0→1→2, 1,6s cada) e o card fica parado. Sem hover (toque), seguem girando
+  até a pessoa escolher. Movimento reduzido: só fade de 200ms, já na última etapa, sem passagem nem giro. A imagem `estudo-escolhido` teve SaúdeBem (erro da IA) trocado por Focus Clínica e "Rotıra" por "Rotina". Link: "Ver case →" (`VerCase`).
   Fontes 3D em `../Projetos UX UI Design/mockups-3d`. Marca d'água da Focus: "Landing Page". Fast Money: a mesma tela (confirmação do Pix) no wireframe, no protótipo de 2023 e na iteração de 2026.
   App de mochilas: o nome BeReady saiu e o novo não existe ainda; no site, "app de mochilas" (código e pastas seguem `beready`).
   Rascunhos de baixa são do Fabiano: sempre creditar. `tela-*` são da média. As fontes originais das cenas 3D (alta, rascunho, estudos da Focus,

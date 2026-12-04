@@ -10,7 +10,6 @@ interface Props {
   aperto: number;
   etapas: [Etapa, Etapa, Etapa];
   ativa: number;
-  aberta: boolean;
   funde: boolean;
   aoFocar: (i: number) => void;
   /** Foto decorativa que cobre o quadro inteiro, atrás de tudo */
@@ -23,7 +22,7 @@ interface Props {
  * Quadro do projeto: uma cor só, o nome ao fundo e um mockup inteiro por vez.
  * O mouse, o toque ou o teclado trocam a etapa em cena; as outras encolhem para os lados e somem.
  */
-export function Palco({ palavra, tamanho, aperto, etapas, ativa, aberta, funde, aoFocar, fundo, etiqueta }: Props) {
+export function Palco({ palavra, tamanho, aperto, etapas, ativa, funde, aoFocar, fundo, etiqueta }: Props) {
   // Um terço do quadro para cada etapa
   const etapaEm = (e: MouseEvent<HTMLDivElement>) => {
     const r = e.currentTarget.getBoundingClientRect();
@@ -33,7 +32,7 @@ export function Palco({ palavra, tamanho, aperto, etapas, ativa, aberta, funde, 
   return (
     <div
       className={`palco ${funde ? 'palco--funde' : ''} absolute inset-0`}
-      data-ativa={aberta ? ativa : 'nenhuma'}
+      data-ativa={ativa}
       onPointerMove={(e) => e.pointerType === 'mouse' && aoFocar(etapaEm(e))}
       onClick={(e) => aoFocar(etapaEm(e))}
     >
@@ -44,7 +43,7 @@ export function Palco({ palavra, tamanho, aperto, etapas, ativa, aberta, funde, 
       {etapas.map((e, i) => (
         <div
           key={e.rotulo}
-          data-lado={!aberta ? 'fora' : i === ativa ? 'cena' : i < ativa ? 'antes' : 'depois'}
+          data-lado={i === ativa ? 'cena' : i < ativa ? 'antes' : 'depois'}
           className={`palco-peca ${e.foto ? 'palco-peca--foto' : ''}`}
           style={{ height: `${e.alto}%`, bottom: `${e.base}%` }}
         >
