@@ -1,11 +1,140 @@
 // Conteúdo da página do app de mochilas. Textos vindos da versão do Wix (prints em Documentos/Claudia/prints).
 
 const pasta = '/projetos/beready';
-// Telas do app: 360 px de largura no Figma; `altura` é a altura da tela exportada.
+// Telas de média: 360 px de largura no Figma; `altura` é a altura da tela exportada.
 
 export const links = {
-  // Arquivo de design no Figma (botão "Ver no Figma" no hero). Vazio = o botão não aparece.
-  figma: 'https://www.figma.com/design/odLjIMLIdl7DiqSVQB1Zjd/BeReady?node-id=249-2&t=9a3vliUhS2NUk9uf-1',
+  // Protótipo navegável de alta fidelidade no Figma (único botão do case, no hero). Vazio = o botão não aparece.
+  prototipo:
+    'https://www.figma.com/proto/odLjIMLIdl7DiqSVQB1Zjd/App-de-mochilas?node-id=2384-1916&t=6hRJjC7OZkXos7D4-1&scaling=min-zoom&content-scaling=fixed&page-id=2160%3A1506&starting-point-node-id=2384%3A1916&show-proto-sidebar=1',
+};
+
+// Telas de alta fidelidade exportadas do Figma (402 × 920), em WebP com até 600 px de largura
+export interface TelaAlta {
+  imagem: string;
+  alt: string;
+  largura: number;
+  altura: number;
+}
+
+const alta = (nome: string, alt: string, largura = 600, altura = 1373): TelaAlta => ({
+  imagem: `${pasta}/hifi-${nome}.webp`,
+  alt,
+  largura,
+  altura,
+});
+
+const telasAlta = {
+  boasVindas: alta(
+    'onboarding-boas-vindas',
+    'Tela de boas-vindas no modo claro: foto de uma família montando a mochila, o título “Sua segurança começa aqui”, três benefícios e o botão Começar',
+  ),
+  vamosComecar: alta(
+    'onboarding-vamos-comecar',
+    'Última tela do onboarding: “Pronto para se preparar?”, com as opções “Já tenho uma mochila” e “Vou criar do zero” e o link “Explorar o app primeiro”',
+    402,
+    920,
+  ),
+  inicio: alta(
+    'inicio-alertas',
+    'Tela inicial no modo claro: aviso de atenção com 3 itens para resolver em 2 mochilas, os itens vencido, vencendo e faltando e o botão “Resolver todos os itens”',
+  ),
+  inicioEscuro: alta('inicio-alertas-dark', 'Tela inicial com alertas de vencimento no modo escuro'),
+  resolver: alta(
+    'resolver-itens',
+    'Painel “Resolver itens”: para cada item, pesquisar o preço no Google Shopping, marcar que já repôs, descartar ou lembrar depois, com o aviso de que o Google Shopping abre fora do app',
+  ),
+  criar: alta(
+    'criar-mochila',
+    'Criar mochila: campo para dar nome à mochila e a escolha entre as listas Padrão, Idoso, Criança, Pet, Pessoa com deficiência ou uma lista própria',
+  ),
+  pronta: alta(
+    'mochila-pronta',
+    'Confirmação “Mochila pronta!”, com os botões para ver os itens da mochila, criar outra mochila ou voltar para o início',
+  ),
+  itens: alta(
+    'itens-alertas',
+    'Mochila da Juliana: filtros por status (7 todos, 2 vencidos, 3 vencendo, 1 ok, 1 faltando) e os itens milho, água, apito e kit de primeiros socorros',
+  ),
+  itemAberto: alta(
+    'item-expandido',
+    'Mochila da Juliana com o card do milho vencido aberto, mostrando as ações “Já repus”, “Comprar online” e “Descartar”',
+  ),
+  listaIdoso: alta(
+    'lista-idoso',
+    'Listas prontas: a lista Idoso aberta, com remédios diários, receitas médicas, roupas de frio, máscaras e carregador de celular, e o botão para adicionar item',
+  ),
+};
+
+// Hero: parede de telas em perspectiva (decorativa; as imagens não têm alt).
+// Três colunas de duas telas; as da borda sangram (embaixo nas duas primeiras, em cima na terceira).
+// A do meio começa mais alta. `foco` = ~15% maior; `borda` = tela da borda externa,
+// com desfoque leve e opacidade 0,8. As demais ficam nítidas. `celular` = entra também na versão mobile (3 telas).
+type TelaParede = { tela: TelaAlta; foco?: boolean; borda?: boolean; celular?: boolean };
+
+export const parede: { rotulo: string; colunas: TelaParede[][] } = {
+  rotulo: 'Telas do protótipo de alta fidelidade do app de mochilas',
+  colunas: [
+    [
+      { tela: telasAlta.boasVindas, foco: true, celular: true },
+      { tela: telasAlta.criar, borda: true },
+    ],
+    [
+      { tela: telasAlta.inicio, foco: true, celular: true },
+      { tela: telasAlta.itemAberto, borda: true },
+    ],
+    [
+      { tela: telasAlta.listaIdoso, borda: true },
+      { tela: telasAlta.inicioEscuro, celular: true },
+    ],
+  ],
+};
+
+export const altaFidelidade = {
+  rotulo: 'Alta fidelidade',
+  titulo: 'Protótipo de alta fidelidade',
+  fluxos: [
+    {
+      titulo: 'Onboarding',
+      legenda: 'Primeiro contato: apresenta o app e deixa a pessoa escolher como começar.',
+      telas: [telasAlta.boasVindas, telasAlta.vamosComecar],
+    },
+    {
+      titulo: 'Alertas de vencimento',
+      legenda: 'Itens vencidos ou faltando aparecem logo no início, com ações para repor, comprar ou descartar.',
+      telas: [telasAlta.inicio, telasAlta.resolver],
+    },
+    {
+      titulo: 'Criar mochila',
+      legenda: 'Montar uma mochila a partir de uma lista pronta, com confirmação ao final.',
+      telas: [telasAlta.criar, telasAlta.pronta],
+    },
+    {
+      titulo: 'Gerenciar itens',
+      legenda: 'Filtros por status e ações rápidas direto no card do item.',
+      telas: [telasAlta.itens, telasAlta.itemAberto],
+    },
+    {
+      titulo: 'Listas para cada pessoa',
+      legenda: 'Listas prontas para idosos, crianças, pets e pessoas com deficiência.',
+      telas: [telasAlta.listaIdoso],
+    },
+    {
+      titulo: 'Modo claro e escuro',
+      legenda: 'O mesmo sistema de vidro e cores nos dois modos.',
+      telas: [telasAlta.inicio, telasAlta.inicioEscuro],
+    },
+  ],
+  // Pares média → alta. A média vem do carrossel "O produto" (índice em produto.telas).
+  antesDepois: {
+    titulo: 'Da média para a alta fidelidade',
+    pares: [
+      { titulo: 'Alertas de vencimento', media: 0, alta: telasAlta.inicio },
+      { titulo: 'Criar mochila', media: 2, alta: telasAlta.criar },
+      { titulo: 'Gerenciar itens', media: 1, alta: telasAlta.itens },
+      { titulo: 'Listas para cada pessoa', media: 4, alta: telasAlta.listaIdoso },
+    ],
+  },
 };
 
 export const hero = {
@@ -14,26 +143,13 @@ export const hero = {
   tituloDestaque: 'sempre preparada.',
   texto:
     'O app de mochilas ajuda famílias a montar, organizar e manter mochilas de emergência: o que falta, o que vence e quando agir, sem complicação e sem desperdício.',
-  // Dois celulares inclinados: o de trás (início) e o da frente (notificações)
-  telas: [
-    {
-      imagem: `${pasta}/hero-inicio.webp`,
-      altura: 852,
-      alt: 'Tela inicial do app de mochilas: mochila em ordem, próxima revisão sugerida e dica do dia',
-    },
-    {
-      imagem: `${pasta}/hero-notificacoes.webp`,
-      altura: 800,
-      alt: 'Tela de configurações do app de mochilas: notificações ativadas com aviso 30 dias antes do vencimento e dia de compras',
-    },
-  ],
 };
 
 export const ficha = [
   { rotulo: 'Meu papel', texto: 'UX/UI: pesquisa, fluxos, protótipo, testes de usabilidade e decisões de experiência' },
   { rotulo: 'Equipe', texto: 'Eu no design e Fabiano no desenvolvimento Android nativo' },
   { rotulo: 'Ferramentas', texto: 'Figma, Material Design 3, Google Forms, Trello, IA como apoio à análise e Leonardo AI na imagem de apresentação' },
-  { rotulo: 'Período', texto: 'Pesquisa e testes em 2026 · hoje na alta fidelidade' },
+  { rotulo: 'Período', texto: 'Pesquisa, testes e alta fidelidade em 2026' },
 ];
 
 export const problema = {
@@ -138,9 +254,9 @@ export const produto = {
 
 export const iteracoes = {
   rotulo: 'Iterações após os testes',
-  titulo: 'O que os testes mostraram e o que vamos mudar.',
+  titulo: 'O que os testes mostraram e o que mudou.',
   texto:
-    'Cada etapa teve entre 1 e 9 respostas, então trato tudo como sinal qualitativo para orientar decisões, não como estatística. Aqui está tudo o que foi apontado. As mudanças serão aplicadas quando eu construir as telas de alta fidelidade, junto com o novo visual.',
+    'Cada etapa teve entre 1 e 9 respostas, então trato tudo como sinal qualitativo para orientar decisões, não como estatística. Aqui está tudo o que foi apontado. As mudanças apontadas nos testes foram aplicadas nas telas de alta fidelidade.',
   itens: [
     {
       curto: 'Etiquetas',
@@ -187,14 +303,14 @@ export const iteracoes = {
       apareceu:
         'Um participante teve dificuldade para achar onde criar uma lista personalizada, e outro queria usar uma lista pronta e só ajustar alguns itens. Dois sentiram falta de perfis como animais de estimação e pessoas com deficiência.',
       direcao:
-        'Criar lista a partir de uma lista existente e deixar a ação “Criar lista” mais visível. Novos perfis entram no backlog.',
+        'Criar lista a partir de uma lista existente e deixar a ação “Criar lista” mais visível. As listas de Pet e de Pessoa com deficiência foram adicionadas na alta fidelidade a partir dos testes.',
     },
     {
       curto: 'Nome da mochila',
       titulo: 'Nome da mochila',
       apareceu:
         'Dois participantes não conseguiram digitar o nome da mochila, porque o campo estava fixo no protótipo. Foi uma limitação da prototipação, não do fluxo.',
-      direcao: 'Na alta fidelidade o campo será editável e o fluxo volta a ser testado.',
+      direcao: 'Na alta fidelidade o campo ficou editável. O fluxo ainda vai ser testado de novo.',
     },
   ],
   tambemOuvi: {
@@ -209,7 +325,7 @@ export const designSystem = {
   rotulo: 'Design system',
   titulo: 'Uma base visual para a alta fidelidade.',
   texto:
-    'O design system da alta fidelidade parte do Material Design 3, com modo claro e escuro. Os componentes serão construídos junto com as telas, e aqui já estão as fundações: tipografia e cores.',
+    'O design system da alta fidelidade parte do Material Design 3, com modo claro e escuro. Os componentes foram construídos junto com as telas de alta fidelidade: botões, cabeçalho e navegação em vidro, cards, chips, campos e avisos, sobre as fundações de tipografia e cores.',
   tipografia: {
     titulo: 'Tipografia',
     texto:
@@ -241,18 +357,14 @@ export const proximosPassos = {
   titulo: 'O projeto segue em andamento.',
   cards: [
     {
-      titulo: 'Alta fidelidade',
-      texto: 'Construir as telas aplicando as mudanças dos testes, com o novo visual e os componentes do design system.',
-    },
-    {
       titulo: 'Nova rodada de testes',
-      texto: 'Depois das telas, um teste focado em etiquetas, data de validade e alertas, as etapas com menos respostas.',
+      texto: 
+        'Testar o protótipo de alta fidelidade com usuários, com foco em etiquetas, data de validade e alertas, as etapas com menos respostas na primeira rodada.',
     },
     { titulo: 'Google Play', texto: 'É um app real, e a publicação na Play Store está nos planos.' },
     {
       titulo: 'Backlog',
-      texto:
-        'Lista única da casa para toda a família, novos perfis de lista (animais de estimação e pessoas com deficiência) e a recomendação de compra online de itens vencidos, ainda em discussão.',
+      texto: 'Lista única da casa para toda a família.',
     },
   ],
 };

@@ -1,6 +1,6 @@
 import { ArrowUpRight, Sparkles } from 'lucide-react';
 import { CabecalhoCase } from '../CabecalhoCase';
-import { Celular3D } from '../Celular';
+import { ParedeTelas } from './ParedeTelas';
 import { ImagemComReserva } from '../../components/ImagemComReserva';
 import { designSystem, equipe, ficha, hero, ia, links, pesquisa, problema, proximosPassos } from './dados';
 
@@ -9,9 +9,14 @@ const card = 'rounded-3xl border border-nevoa bg-white';
 
 export function HeroBeReady() {
   return (
-    <section id="inicio" aria-labelledby="titulo-beready" className="bg-claro pb-16 pt-32 sm:pt-40 lg:pb-24">
-      <div className={`${container} grid items-center gap-12 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16`}>
-        <div>
+    <section
+      id="inicio"
+      aria-labelledby="titulo-beready"
+      className="relative isolate overflow-hidden bg-claro pb-10 pt-32 sm:pt-40 lg:flex lg:min-h-[860px] lg:items-center lg:pb-24"
+    >
+      <div className={`${container} w-full`}>
+        {/* O texto fica acima da parede de telas (que sangra pelas bordas da seção no desktop) */}
+        <div className="relative z-10 lg:max-w-[46%]">
           <p className="text-[13px] font-semibold uppercase tracking-[0.16em] text-acento-2">{hero.rotulo}</p>
           <h1
             id="titulo-beready"
@@ -22,41 +27,23 @@ export function HeroBeReady() {
           </h1>
           <p className="mt-6 max-w-xl text-[18px] leading-relaxed text-secundario sm:text-[19px]">{hero.texto}</p>
 
-          <div className="mt-9 flex flex-wrap items-center gap-4">
-            {links.figma && (
+          {links.prototipo && (
+            <div className="mt-9">
               <a
-                href={links.figma}
+                href={links.prototipo}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener"
                 className="inline-flex items-center gap-2 rounded-full bg-acento px-8 py-4 text-[15px] font-semibold text-white shadow-[0_12px_30px_-12px_rgb(var(--acento)/0.7)] transition hover:-translate-y-0.5"
               >
-                Ver no Figma
+                Ver protótipo navegável
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                <span className="sr-only">(abre em nova aba)</span>
               </a>
-            )}
-          </div>
+            </div>
+          )}
         </div>
 
-        {/* Dois celulares em 3D, virados um para o outro: o da esquerda é o da direita espelhado.
-            Evitar rotação y positiva: no navegador da Claudia ela cortava a tela do celular. */}
-        <div className="relative mx-auto aspect-[1/1.1] w-full max-w-[460px] lg:mr-0">
-          <Celular3D
-            src={hero.telas[0].imagem}
-            altura={hero.telas[0].altura}
-            alt={hero.telas[0].alt}
-            prioridade
-            espelhado
-            className="absolute left-[6%] top-0 w-[42%]"
-          />
-          <Celular3D
-            src={hero.telas[1].imagem}
-            altura={hero.telas[1].altura}
-            alt={hero.telas[1].alt}
-            prioridade
-            rotacao={{ x: -6, y: -26, z: 5 }}
-            className="absolute bottom-0 right-[12%] w-[42%]"
-          />
-        </div>
+        <ParedeTelas />
       </div>
     </section>
   );
@@ -205,7 +192,7 @@ export function ProximosPassos() {
     <section id="proximos-passos" aria-labelledby="titulo-proximos" className="bg-claro py-20 sm:py-28">
       <div className={container}>
         <CabecalhoCase id="titulo-proximos" rotulo={proximosPassos.rotulo} titulo={proximosPassos.titulo} />
-        <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="mt-12 grid gap-5 md:grid-cols-3">
           {proximosPassos.cards.map((c) => (
             <li key={c.titulo} className={`${card} p-6 sm:p-7`}>
               <h3 className="font-sans text-[18px] font-semibold text-processo">{c.titulo}</h3>
